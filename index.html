@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CPNS / ASN Studio 2026 — PRO Edition</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root {
     --primary: #0f3d68;
@@ -21,20 +22,27 @@
     background: linear-gradient(135deg, #092744, var(--primary-light));
     color: #fff; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
-  .header-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .header-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .brand h1 { font-size: 1.38rem; font-weight: 800; }
-  .brand p { font-size: 0.85rem; opacity: 0.9; }
+  .brand p { font-size: 0.85rem; opacity: 0.92; }
   .badge-pro {
     background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 3px 10px;
     border-radius: 99px; font-size: 0.72rem; font-weight: 800; vertical-align: middle; margin-left: 6px;
   }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .tg-btn {
+    background: #0284c7; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 9px;
+    font-size: 0.84rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgba(255,255,255,0.25); transition: 0.2s;
+  }
+  .tg-btn:hover { background: #0369a1; }
   .score-pill {
     background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-    padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+    padding: 8px 14px; border-radius: 9px; font-size: 0.84rem; font-weight: 600;
   }
 
   .nav-tabs {
-    max-width: 1120px; margin: 16px auto; display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px;
+    max-width: 1140px; margin: 16px auto; display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px;
   }
   .tab-btn {
     background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 10px 14px;
@@ -42,7 +50,7 @@
   }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 12px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
@@ -50,7 +58,7 @@
   .card h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
   .card p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
 
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
   label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
   input, select, textarea {
     width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
@@ -61,6 +69,8 @@
     font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
   }
   .btn:hover { background: var(--primary-light); }
+  .btn-pdf { background: #b91c1c; color: #fff; }
+  .btn-pdf:hover { background: #991b1b; }
   .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
   .btn-gold { background: var(--gold); color: #fff; }
 
@@ -92,6 +102,11 @@
   .checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
   .checklist-item input { width: auto; margin: 0; }
   .timer-display { font-size: 2.5rem; font-weight: 800; color: var(--primary); text-align: center; margin: 12px 0; font-variant-numeric: tabular-nums; }
+
+  .cat-cta-box {
+    background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px; padding: 14px 16px;
+    margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
   footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 28px; padding: 0 12px; }
 </style>
 </head>
@@ -101,18 +116,21 @@
   <div class="header-inner">
     <div class="brand">
       <h1>CPNS / ASN Studio 2026 <span class="badge-pro">PRO EDITION</span></h1>
-      <p>Berkas Anti-TMS (Word .DOC Standar Dinas), Kalkulator Integrasi, TWK-TIU-TKP 2026 &amp; SKB AI</p>
+      <p>Berkas Anti-TMS (PDF &amp; Word Standar Dinas), Kalkulator Integrasi, Bank Soal 2026 &amp; SKB AI</p>
     </div>
-    <div class="score-pill">Skor Latihan Sesi Ini: <span id="liveScore">0</span> Poin</div>
+    <div class="header-actions">
+      <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Simulasi CAT Telegram (@cat_skd_bot) &rarr;</a>
+      <div class="score-pill">Skor Sesi: <span id="liveScore">0</span> Poin</div>
+    </div>
   </div>
 </header>
 
 <nav class="nav-tabs">
-  <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS (.DOC)</button>
+  <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS (PDF &amp; Word)</button>
   <button class="tab-btn" onclick="switchTab('tab-kalkulator', this)">2. Kalkulator Peluang &amp; Skor</button>
-  <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK</button>
-  <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU</button>
-  <button class="tab-btn" onclick="switchTab('tab-tkp', this)">5. Latihan TKP</button>
+  <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK (8 Soal)</button>
+  <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU (8 Soal)</button>
+  <button class="tab-btn" onclick="switchTab('tab-tkp', this)">5. Latihan TKP (7 Soal)</button>
   <button class="tab-btn" onclick="switchTab('tab-skb', this)">6. Latihan SKB + AI</button>
   <button class="tab-btn" onclick="switchTab('tab-wawancara', this)">7. Wawancara &amp; Microteaching</button>
 </nav>
@@ -138,12 +156,12 @@
       </div>
 
       <div class="card">
-        <h2>Generator Surat Resmi CPNS 2026 (Word .DOC Presisi)</h2>
-        <p class="sub">Tata letak A4 resmi (Times New Roman 12pt, margin standar dinas, titik dua sejajar, blok e-Meterai presisi, 100% tanpa watermark).</p>
-        <label>Jenis Dokumen Word:</label>
+        <h2>Generator Surat Resmi CPNS 2026 (PDF &amp; Word Presisi)</h2>
+        <p class="sub">Unduh langsung dalam format <strong>PDF A4 Siap Cetak</strong> (layout terkunci presisi) atau <strong>Microsoft Word (.DOC)</strong> standar tata naskah dinas, 100% bersih tanpa watermark.</p>
+        <label>Jenis Dokumen:</label>
         <select id="jenisDokumen">
-          <option value="lamaran">Surat Lamaran CPNS 2026 (.DOC)</option>
-          <option value="pernyataan">Surat Pernyataan 5 Poin CPNS (.DOC)</option>
+          <option value="lamaran">Surat Lamaran CPNS 2026</option>
+          <option value="pernyataan">Surat Pernyataan 5 Poin CPNS 2026</option>
         </select>
         <div class="grid-2" style="gap:8px;">
           <div>
@@ -171,11 +189,14 @@
         <input type="text" id="pendidikanPelamar" placeholder="Contoh: S-1 Pendidikan Seni Rupa">
         <label>Jabatan yang Dilamar:</label>
         <input type="text" id="jabatanDilamar" placeholder="Contoh: Ahli Pertama - Guru Seni Budaya">
-        <label>Instansi Tujuan &amp; Unit Penempatan:</label>
+        <label>Instansi Tujuan:</label>
         <input type="text" id="instansiTujuan" placeholder="Contoh: Kementerian Pendidikan Dasar dan Menengah">
         <label>Alamat Domisili Lengkap &amp; Nomor HP:</label>
         <input type="text" id="alamatPelamar" placeholder="Contoh: Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)">
-        <button class="btn" onclick="generateSuratDoc()">Unduh File Word (.DOC) Standar Resmi</button>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+          <button class="btn btn-pdf" onclick="generateSuratPdf()">Unduh File PDF (.PDF) Rapi</button>
+          <button class="btn" onclick="generateSuratDoc()">Unduh File Word (.DOC)</button>
+        </div>
         <div id="suratStatus"></div>
       </div>
     </div>
@@ -231,8 +252,8 @@
 
     <div class="card">
       <h2>Uji Simulasi CAT SKD Penuh (110 Soal / 100 Menit)</h2>
-      <p class="sub">Gunakan bot Simulasi CAT SKD CPNS untuk menguji manajemen waktu penuh 100 menit.</p>
-      <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="btn">Buka Simulasi CAT SKD CPNS (@cat_skd_bot) &rarr;</a>
+      <p class="sub">Gunakan bot Telegram Simulasi CAT SKD CPNS untuk melatih ketahanan ujian 110 soal dengan pengatur waktu otomatis dan sertifikat skor.</p>
+      <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Buka Simulasi CAT SKD CPNS (@cat_skd_bot) &rarr;</a>
     </div>
   </section>
 
@@ -252,27 +273,39 @@
     </div>
 
     <div class="card">
-      <h2>Bank Soal TWK HOTS 2026</h2>
-      <p class="sub">Seluruh soal mengacu pada pembaruan materi Empat Konsensus Kebangsaan &amp; Bahasa Indonesia 2026.</p>
+      <h2>Bank Soal TWK HOTS 2026 (8 Paket Studi Kasus)</h2>
+      <p class="sub">Seluruh soal mengacu pada pembaruan kisi-kisi 2026: Empat Konsensus Kebangsaan, Integritas, Nasionalisme, Bela Negara, dan Bahasa Indonesia.</p>
       <div id="twkQuizList"></div>
+      <div class="cat-cta-box">
+        <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Siap Uji Tryout CAT Waktu Nyata?</strong> Lanjutkan latihan ke Simulasi CAT SKD CPNS di Telegram.</span>
+        <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Buka @cat_skd_bot &rarr;</a>
+      </div>
     </div>
   </section>
 
   <!-- TAB 4: LATIHAN TIU -->
   <section id="tab-tiu" class="tab-panel">
     <div class="card">
-      <h2>Bank Soal TIU — Kisi-Kisi Terbaru 2026</h2>
-      <p class="sub">Mencakup Penalaran Induktif (Verbal), Deret &amp; Perbandingan Kuantitatif 3 Data (Numerik), serta Penalaran Matriks (Figural).</p>
+      <h2>Bank Soal TIU — Kisi-Kisi Terbaru 2026 (8 Soal Lengkap)</h2>
+      <p class="sub">Mencakup Penalaran Induktif, Silogisme &amp; Analitis (Verbal), Deret, Berhitung &amp; Perbandingan Kuantitatif 3 Data (Numerik), serta Penalaran Matriks &amp; Serial (Figural).</p>
       <div id="tiuQuizList"></div>
+      <div class="cat-cta-box">
+        <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Ingin Latihan 110 Soal Berwaktu?</strong> Kerjakan simulasi penuh di bot Telegram resmi kami.</span>
+        <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Buka @cat_skd_bot &rarr;</a>
+      </div>
     </div>
   </section>
 
   <!-- TAB 5: LATIHAN TKP -->
   <section id="tab-tkp" class="tab-panel">
     <div class="card">
-      <h2>Bank Soal TKP (Sistem Skor Bertingkat 1–5)</h2>
-      <p class="sub">Latihan skenario Adaptasi TIK, Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti-Radikalisme.</p>
+      <h2>Bank Soal TKP — Sistem Skor Bertingkat 1–5 (7 Skenario)</h2>
+      <p class="sub">Meliputi seluruh 6 aspek TKP 2026: Adaptasi TIK, Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti-Radikalisme.</p>
       <div id="tkpQuizList"></div>
+      <div class="cat-cta-box">
+        <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Cek Passing Grade SKD Anda Sekarang:</strong> Uji kombinasi TWK + TIU + TKP di Simulasi CAT Telegram.</span>
+        <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Buka @cat_skd_bot &rarr;</a>
+      </div>
     </div>
   </section>
 
@@ -283,9 +316,9 @@
       <p class="sub">Pilih rumpun jabatan untuk berlatih soal kompetensi bidang.</p>
       <label>Pilih Rumpun Formasi:</label>
       <select id="skbCategory" onchange="renderSkb()">
-        <option value="guru">Tenaga Pendidik / Guru (Pedagogik, Kurikulum &amp; Asesmen)</option>
-        <option value="teknis">Teknis &amp; Administrasi Pemerintahan</option>
-        <option value="nakes">Tenaga Kesehatan (Keselamatan Pasien &amp; Etika Klinis)</option>
+        <option value="guru">Tenaga Pendidik / Guru (Pedagogik, Kurikulum &amp; Asesmen — 4 Soal)</option>
+        <option value="teknis">Teknis &amp; Administrasi Pemerintahan (3 Soal)</option>
+        <option value="nakes">Tenaga Kesehatan (Keselamatan Pasien &amp; Etika Klinis — 3 Soal)</option>
       </select>
       <div id="skbQuizList"></div>
     </div>
@@ -401,22 +434,222 @@ function compressImage() {
   reader.readAsDataURL(file);
 }
 
-// TAB 1: Generator File Word (.DOC) Standar Tata Naskah Dinas (Presisi di MS Word)
+// Ambil Data Form Surat
+function getFormSuratData() {
+  return {
+    jenis: document.getElementById('jenisDokumen').value,
+    kotaTanggal: document.getElementById('kotaTanggal').value.trim() || 'Mataram, 20 Agustus 2026',
+    nik: document.getElementById('nikPelamar').value.trim() || '5203011405980001',
+    nama: document.getElementById('namaPelamar').value.trim() || 'Ahmad Fauzi, S.Pd.',
+    ttl: document.getElementById('ttlPelamar').value.trim() || 'Mataram, 14 Mei 1998',
+    jkAgama: document.getElementById('jkAgama').value.trim() || 'Laki-laki / Islam',
+    pendidikan: document.getElementById('pendidikanPelamar').value.trim() || 'S-1 Pendidikan Seni Rupa',
+    jabatan: document.getElementById('jabatanDilamar').value.trim() || 'Ahli Pertama - Guru Seni Budaya',
+    instansi: document.getElementById('instansiTujuan').value.trim() || 'Kementerian Pendidikan Dasar dan Menengah',
+    alamat: document.getElementById('alamatPelamar').value.trim() || 'Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)'
+  };
+}
+
+// TAB 1: Generator PDF Resmi Presisi dengan jsPDF
+function generateSuratPdf() {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    document.getElementById('suratStatus').innerHTML = '<div class="alert alert-warn">Library PDF sedang dimuat, silakan coba klik sekali lagi.</div>';
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const d = getFormSuratData();
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const marginLeft = 25;
+  const marginRight = 20;
+  const pageWidth = 210;
+  const usableWidth = pageWidth - marginLeft - marginRight; // 165 mm
+  let y = 22;
+
+  doc.setFont('times', 'normal');
+  doc.setFontSize(12);
+
+  function addBioTable() {
+    const rows = [
+      ['Nama', d.nama],
+      ['Nomor Induk Kependudukan', d.nik],
+      ['Tempat, Tanggal Lahir', d.ttl],
+      ['Jenis Kelamin / Agama', d.jkAgama],
+      ['Kualifikasi Pendidikan', d.pendidikan],
+      ['Jabatan yang Dilamar', d.jabatan],
+      ['Alamat Domisili & No. HP', d.alamat]
+    ];
+    const labelX = marginLeft + 6;
+    const colonX = marginLeft + 58;
+    const valX = marginLeft + 62;
+    const valMaxW = pageWidth - marginRight - valX;
+
+    rows.forEach(([lbl, val]) => {
+      doc.text(lbl, labelX, y);
+      doc.text(':', colonX, y);
+      const lines = doc.splitTextToSize(val, valMaxW);
+      doc.text(lines, valX, y);
+      y += lines.length * 5.8;
+    });
+    y += 3;
+  }
+
+  function addSignatureBlock(roleText) {
+    if (y > 230) { doc.addPage(); y = 25; }
+    const sigX = 122;
+    y += 4;
+    doc.text(d.kotaTanggal, sigX, y);
+    y += 5.5;
+    doc.text(roleText, sigX, y);
+    y += 4;
+
+    // Kotak e-Meterai presisi
+    doc.setDrawColor(110);
+    doc.setLineDashPattern([1.5, 1.5], 0);
+    doc.rect(sigX, y, 28, 17);
+    doc.setLineDashPattern([], 0);
+    doc.setFontSize(8.5);
+    doc.setTextColor(90);
+    doc.text('e-Meterai', sigX + 14, y + 7, { align: 'center' });
+    doc.text('Rp10.000', sigX + 14, y + 11.5, { align: 'center' });
+
+    doc.setFontSize(12);
+    doc.setTextColor(0);
+    y += 24;
+    doc.setFont('times', 'bold');
+    doc.text(d.nama, sigX, y);
+    const nameW = doc.getTextWidth(d.nama);
+    doc.setLineWidth(0.35);
+    doc.line(sigX, y + 1, sigX + nameW, y + 1);
+    doc.setFont('times', 'normal');
+  }
+
+  if (d.jenis === 'lamaran') {
+    // Header Kiri (Perihal & Lampiran)
+    doc.text('Perihal', marginLeft, y);
+    doc.text(':', marginLeft + 18, y);
+    const perihalLines = doc.splitTextToSize('Permohonan Lamaran Seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026', 72);
+    doc.text(perihalLines, marginLeft + 21, y);
+
+    const lampiranY = y + (perihalLines.length * 5.5);
+    doc.text('Lampiran', marginLeft, lampiranY);
+    doc.text(':', marginLeft + 18, lampiranY);
+    doc.text('1 (satu) berkas', marginLeft + 21, lampiranY);
+
+    // Header Kanan (Kepada Yth)
+    const rightX = 122;
+    const rightMaxW = pageWidth - marginRight - rightX;
+    let ry = y;
+    doc.text('Kepada Yth.', rightX, ry);
+    ry += 5.5;
+    const instLines = doc.splitTextToSize('Pimpinan ' + d.instansi, rightMaxW);
+    doc.text(instLines, rightX, ry);
+    ry += instLines.length * 5.5;
+    doc.text('di -', rightX, ry);
+    ry += 5.5;
+    doc.text('Tempat', rightX + 8, ry);
+
+    y = Math.max(lampiranY + 12, ry + 12);
+
+    doc.text('Dengan hormat,', marginLeft, y);
+    y += 7;
+
+    const p1 = doc.splitTextToSize(
+      `        Sehubungan dengan pengumuman seleksi pengadaan Calon Pegawai Negeri Sipil (CPNS) Tahun 2026 pada ${d.instansi}, saya yang bertanda tangan di bawah ini:`,
+      usableWidth
+    );
+    doc.text(p1, marginLeft, y);
+    y += p1.length * 5.8 + 3;
+
+    addBioTable();
+
+    const p2 = doc.splitTextToSize(
+      `        Dengan ini mengajukan permohonan untuk dapat mengikuti seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026 di lingkungan ${d.instansi}. Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan dokumen persyaratan administrasi yang telah diunggah pada portal pendaftaran resmi sesuai ketentuan yang berlaku.`,
+      usableWidth
+    );
+    doc.text(p2, marginLeft, y);
+    y += p2.length * 5.8 + 4;
+
+    const p3 = doc.splitTextToSize(
+      '        Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.',
+      usableWidth
+    );
+    doc.text(p3, marginLeft, y);
+    y += p3.length * 5.8 + 4;
+
+    addSignatureBlock('Hormat saya,');
+    doc.save('Surat_Lamaran_CPNS_2026_Resmi.pdf');
+    document.getElementById('suratStatus').innerHTML = '<div class="alert alert-success">File <strong>Surat_Lamaran_CPNS_2026_Resmi.pdf</strong> berhasil diunduh dengan tata letak A4 presisi!</div>';
+  } else {
+    doc.setFont('times', 'bold');
+    doc.setFontSize(13);
+    const title = 'SURAT PERNYATAAN';
+    doc.text(title, pageWidth / 2, y, { align: 'center' });
+    const titleW = doc.getTextWidth(title);
+    doc.setLineWidth(0.4);
+    doc.line((pageWidth - titleW) / 2, y + 1.2, (pageWidth + titleW) / 2, y + 1.2);
+
+    doc.setFont('times', 'normal');
+    doc.setFontSize(12);
+    y += 12;
+
+    doc.text('Yang bertanda tangan di bawah ini:', marginLeft, y);
+    y += 7;
+
+    addBioTable();
+
+    doc.text('Dengan ini menyatakan dengan sesungguhnya, bahwa saya:', marginLeft, y);
+    y += 6.5;
+
+    const poin = [
+      'Tidak pernah dipidana dengan pidana penjara berdasarkan putusan pengadilan yang sudah mempunyai kekuatan hukum tetap karena melakukan tindak pidana dengan pidana penjara 2 (dua) tahun atau lebih;',
+      'Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai Calon PNS, PNS, PPPK, prajurit Tentara Nasional Indonesia, anggota Kepolisian Negara Republik Indonesia, atau diberhentikan tidak dengan hormat sebagai pegawai swasta;',
+      'Tidak berkedudukan sebagai calon PNS, PNS, prajurit Tentara Nasional Indonesia, atau anggota Kepolisian Negara Republik Indonesia;',
+      'Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis;',
+      'Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Instansi Pemerintah.'
+    ];
+
+    const numX = marginLeft + 4;
+    const textX = marginLeft + 11;
+    const textMaxW = pageWidth - marginRight - textX;
+
+    poin.forEach((item, idx) => {
+      doc.text(`${idx + 1}.`, numX, y);
+      const lines = doc.splitTextToSize(item, textMaxW);
+      doc.text(lines, textX, y);
+      y += lines.length * 5.6 + 2;
+    });
+
+    y += 2;
+    const penutup = doc.splitTextToSize(
+      '        Demikian pernyataan ini saya buat dengan sesungguhnya, dan saya bersedia dituntut di pengadilan serta bersedia menerima segala tindakan yang diambil oleh Instansi Pemerintah, apabila di kemudian hari terbukti pernyataan saya ini tidak benar.',
+      usableWidth
+    );
+    doc.text(penutup, marginLeft, y);
+    y += penutup.length * 5.8 + 4;
+
+    addSignatureBlock('Yang membuat pernyataan,');
+    doc.save('Surat_Pernyataan_5_Poin_CPNS_2026_Resmi.pdf');
+    document.getElementById('suratStatus').innerHTML = '<div class="alert alert-success">File <strong>Surat_Pernyataan_5_Poin_CPNS_2026_Resmi.pdf</strong> berhasil diunduh dengan tata letak A4 presisi!</div>';
+  }
+}
+
+// TAB 1: Generator Word (.DOC) Standar Tata Naskah Dinas
 function escapeHtml(str) {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function generateSuratDoc() {
-  const jenis = document.getElementById('jenisDokumen').value;
-  const kotaTanggal = escapeHtml(document.getElementById('kotaTanggal').value.trim() || 'Mataram, 20 Agustus 2026');
-  const nik = escapeHtml(document.getElementById('nikPelamar').value.trim() || '5203011405980001');
-  const nama = escapeHtml(document.getElementById('namaPelamar').value.trim() || 'Ahmad Fauzi, S.Pd.');
-  const ttl = escapeHtml(document.getElementById('ttlPelamar').value.trim() || 'Mataram, 14 Mei 1998');
-  const jkAgama = escapeHtml(document.getElementById('jkAgama').value.trim() || 'Laki-laki / Islam');
-  const pendidikan = escapeHtml(document.getElementById('pendidikanPelamar').value.trim() || 'S-1 Pendidikan Seni Rupa');
-  const jabatan = escapeHtml(document.getElementById('jabatanDilamar').value.trim() || 'Ahli Pertama - Guru Seni Budaya');
-  const instansi = escapeHtml(document.getElementById('instansiTujuan').value.trim() || 'Kementerian Pendidikan Dasar dan Menengah');
-  const alamat = escapeHtml(document.getElementById('alamatPelamar').value.trim() || 'Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)');
+  const raw = getFormSuratData();
+  const kotaTanggal = escapeHtml(raw.kotaTanggal);
+  const nik = escapeHtml(raw.nik);
+  const nama = escapeHtml(raw.nama);
+  const ttl = escapeHtml(raw.ttl);
+  const jkAgama = escapeHtml(raw.jkAgama);
+  const pendidikan = escapeHtml(raw.pendidikan);
+  const jabatan = escapeHtml(raw.jabatan);
+  const instansi = escapeHtml(raw.instansi);
+  const alamat = escapeHtml(raw.alamat);
 
   const bioRows = `
     <tr>
@@ -461,7 +694,7 @@ function generateSuratDoc() {
         <td style="width:54%;"></td>
         <td style="width:46%;vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;line-height:1.3;">
           ${kotaTanggal}<br>
-          ${jenis === 'lamaran' ? 'Hormat saya,' : 'Yang membuat pernyataan,'}<br><br>
+          ${raw.jenis === 'lamaran' ? 'Hormat saya,' : 'Yang membuat pernyataan,'}<br><br>
           <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;border:0.75pt dashed #666666;width:85pt;height:48pt;">
             <tr>
               <td style="text-align:center;vertical-align:middle;font-family:'Times New Roman',serif;font-size:8.5pt;color:#444444;">
@@ -478,7 +711,7 @@ function generateSuratDoc() {
   let bodyHtml = '';
   let fileName = '';
 
-  if (jenis === 'lamaran') {
+  if (raw.jenis === 'lamaran') {
     fileName = 'Surat_Lamaran_CPNS_2026_Resmi.doc';
     bodyHtml = `
       <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-bottom:14pt;">
@@ -605,7 +838,7 @@ function generateSuratDoc() {
   a.href = URL.createObjectURL(blob);
   a.download = fileName;
   a.click();
-  document.getElementById('suratStatus').innerHTML = `<div class="alert alert-success">File Word <strong>${fileName}</strong> berhasil diunduh dalam tata letak A4 resmi (Print Layout, Times New Roman 12pt, 100% bersih tanpa watermark)!</div>`;
+  document.getElementById('suratStatus').innerHTML = `<div class="alert alert-success">File Word <strong>${fileName}</strong> berhasil diunduh dalam tata letak A4 resmi (100% bersih tanpa watermark)!</div>`;
 }
 
 // TAB 1: Checklist
@@ -705,6 +938,7 @@ function flipCard() { fcFlipped = !fcFlipped; renderTwkCards(); }
 function nextCard() { fcIdx = (fcIdx + 1) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
 function prevCard() { fcIdx = (fcIdx - 1 + twkCardsData.length) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
 
+// TAB 3: 8 Soal TWK HOTS 2026
 const twkQuestions = [
   {
     sub: 'TWK — Empat Konsensus Kebangsaan (2026)',
@@ -753,10 +987,58 @@ const twkQuestions = [
     ],
     ans: 1,
     exp: 'ASN berperan sebagai perekat dan pemersatu bangsa dengan meredam disinformasi berbasis fakta dan komunikasi yang menyejukkan.'
+  },
+  {
+    sub: 'TWK — Empat Konsensus Kebangsaan (UUD NRI 1945)',
+    q: 'Pasal 28J ayat (2) UUD NRI 1945 menegaskan bahwa dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang dengan maksud semata-mata untuk...',
+    opts: [
+      'Membatasi kritik masyarakat terhadap kebijakan pemerintah daerah',
+      'Menjamin pengakuan serta penghormatan atas hak dan kebebasan orang lain serta memenuhi tuntutan yang adil',
+      'Memberikan kekuasaan mutlak kepada aparat penegak hukum tanpa pengawasan',
+      'Menyeragamkan seluruh tradisi adat di tingkat kabupaten/kota'
+    ],
+    ans: 1,
+    exp: 'Pasal 28J ayat (2) menjadi landasan keseimbangan antara hak asasi individu dan penghormatan terhadap hak orang lain serta ketertiban umum dalam negara hukum.'
+  },
+  {
+    sub: 'TWK — Bela Negara & Ketahanan Informasi',
+    q: 'Seorang aparatur pengelola sistem informasi kepegawaian menerima tautan mencurigakan melalui surel yang meminta kredensial masuk portal internal. Tindakan bela negara di ruang siber yang paling tepat adalah...',
+    opts: [
+      'Membuka tautan tersebut menggunakan komputer kantor untuk mengecek isinya',
+      'Mengabaikan pesan tanpa melaporkannya kepada siapa pun',
+      'Tidak mengeklik tautan, segera melaporkannya ke tim keamanan siber/TI instansi, dan mengingatkan rekan kerja agar waspada phishing',
+      'Meneruskan surel tersebut ke grup media sosial publik'
+    ],
+    ans: 2,
+    exp: 'Melindungi aset informasi dan data strategis negara dari ancaman siber (phishing) merupakan wujud nyata bela negara ASN di era digital.'
+  },
+  {
+    sub: 'TWK — Bahasa Indonesia (Penulisan Kata Baku & Ejaan)',
+    q: 'Manakah penulisan seluruh kata baku yang tepat sesuai Ejaan Bahasa Indonesia yang Disempurnakan (EYD V)?',
+    opts: [
+      'analisis, sistem, risiko, kualitas, jadwal',
+      'analisa, sistim, resiko, kwalitas, jadual',
+      'analisis, sistim, risiko, kualitas, jadwal',
+      'analisa, sistem, risiko, kwalitas, jadwal'
+    ],
+    ans: 0,
+    exp: 'Bentuk baku dalam KBBI dan EYD V adalah analisis, sistem, risiko, kualitas, dan jadwal.'
+  },
+  {
+    sub: 'TWK — Nasionalisme & Keadilan Sosial',
+    q: 'Kebijakan pembangunan infrastruktur digital di wilayah tertinggal, terdepan, dan terluar (3T) merupakan implementasi langsung dari nilai Pancasila khususnya...',
+    opts: [
+      'Sila ke-5 dalam mewujudkan pemerataan akses layanan publik dan keadilan sosial bagi seluruh rakyat Indonesia',
+      'Sila ke-1 dalam mengatur tata cara ibadah masyarakat',
+      'Sila ke-2 dalam menghapus seluruh perbedaan budaya daerah',
+      'Sila ke-4 dalam memusatkan kewenangan hanya di ibu kota'
+    ],
+    ans: 0,
+    exp: 'Pemerataan akses pelayanan dan pembangunan di daerah 3T mencerminkan prinsip keadilan sosial bagi seluruh rakyat Indonesia.'
   }
 ];
 
-// TAB 4: TIU 2026 Lengkap
+// TAB 4: 8 Soal TIU 2026 Lengkap
 const tiuQuestions = [
   {
     sub: 'TIU Verbal — Penalaran Induktif (Kisi-Kisi 2026)',
@@ -769,6 +1051,25 @@ const tiuQuestions = [
     ],
     ans: 1,
     exp: 'Penalaran induktif menarik kecenderungan umum yang didukung fakta pengamatan tanpa membuat generalisasi mutlak ("pasti" atau "semua").'
+  },
+  {
+    sub: 'TIU Verbal — Silogisme',
+    q: 'Semua peserta seleksi yang lolos ke tahap SKB wajib mengikuti verifikasi dokumen asli. Sebagian peserta dari formasi teknis lolos ke tahap SKB. Simpulan yang sah adalah...',
+    opts: [
+      'Semua peserta dari formasi teknis wajib mengikuti verifikasi dokumen asli',
+      'Sebagian peserta dari formasi teknis wajib mengikuti verifikasi dokumen asli',
+      'Tidak ada peserta formasi teknis yang mengikuti verifikasi dokumen asli',
+      'Semua yang mengikuti verifikasi dokumen asli berasal dari formasi teknis'
+    ],
+    ans: 1,
+    exp: 'Premis universal positif + premis partikular positif menghasilkan simpulan partikular positif: sebagian peserta formasi teknis wajib mengikuti verifikasi dokumen asli.'
+  },
+  {
+    sub: 'TIU Verbal — Penalaran Analitis',
+    q: 'Lima peserta (A, B, C, D, E) mengikuti simulasi wawancara berurutan. B tampil tepat setelah A. D tampil sebelum E, tetapi setelah C. Jika A tampil pertama, urutan tampil ke-4 adalah...',
+    opts: ['B', 'C', 'D', 'E'],
+    ans: 2,
+    exp: 'Urutan: 1=A, 2=B (tepat setelah A). Sisa C, D, E dengan syarat C sebelum D dan D sebelum E -> 3=C, 4=D, 5=E. Maka urutan ke-4 adalah D.'
   },
   {
     sub: 'TIU Numerik — Perbandingan Kuantitatif 3 Data (Kisi-Kisi 2026)',
@@ -785,15 +1086,29 @@ const tiuQuestions = [
     exp: 'Pola: (n x 2) + 1, +2, +3, +4, +5 -> (74 x 2) + 5 = 148 + 5 = 153.'
   },
   {
+    sub: 'TIU Numerik — Soal Cerita Perbandingan Kerja',
+    q: 'Sebuah tim beranggotakan 6 petugas mampu memverifikasi 300 berkas dalam waktu 5 jam. Jika ditambahkan 4 petugas dengan kecepatan kerja sama, waktu yang dibutuhkan untuk memverifikasi 300 berkas adalah...',
+    opts: ['2 jam', '2,5 jam', '3 jam', '3,5 jam'],
+    ans: 2,
+    exp: 'Perbandingan berbalik nilai: 6 petugas x 5 jam = (6 + 4) petugas x t -> 30 = 10t -> t = 3 jam.'
+  },
+  {
     sub: 'TIU Figural — Penalaran Matriks 3x3 (Kisi-Kisi 2026)',
     q: 'Pada matriks simbol 3x3: Baris 1 berisi (1 lingkaran, 2 lingkaran, 3 lingkaran). Baris 2 berisi (2 segitiga, 3 segitiga, 4 segitiga). Baris 3 berisi (3 persegi, 4 persegi, ?). Elemen yang tepat mengisi tanda tanya adalah...',
     opts: ['4 persegi', '5 persegi', '5 lingkaran', '6 persegi'],
     ans: 1,
     exp: 'Setiap baris mempertahankan jenis bangun yang sama dengan jumlah bertambah +1 dari kolom kiri ke kanan (3, 4, 5 persegi).'
+  },
+  {
+    sub: 'TIU Figural — Serial Rotasi Bentuk',
+    q: 'Sebuah panah menunjuk ke arah Utara (atas), kemudian berputar 90 derajat searah jarum jam (Timur), lalu 135 derajat searah jarum jam (Barat Daya), lalu 90 derajat searah jarum jam. Arah panah terakhir adalah...',
+    opts: ['Tenggara', 'Barat Laut', 'Selatan', 'Timur Laut'],
+    ans: 1,
+    exp: 'Utara (0°) + 90° = Timur (90°) + 135° = Barat Daya (225°) + 90° = Barat Laut (315°).'
   }
 ];
 
-// TAB 5: TKP 2026 Lengkap
+// TAB 5: 7 Soal TKP 2026 Lengkap
 const tkpQuestions = [
   {
     sub: 'TKP — Adaptasi Teknologi Informasi & Komunikasi (Kisi-Kisi 2026)',
@@ -818,7 +1133,7 @@ const tkpQuestions = [
     exp: 'Skor 5: Pelayanan publik prima memadukan kepatuhan terhadap prosedur administrasi dengan empati dan solusi praktis bagi kelompok rentan/lansia.'
   },
   {
-    sub: 'TKP — Jejaring Kerja & Profesionalisme',
+    sub: 'TKP — Jejaring Kerja',
     q: 'Anda ditunjuk menjadi ketua panitia kegiatan lintas bidang, namun dua anggota dari bidang lain sering terlambat mengumpulkan bahan laporan. Sikap Anda adalah...',
     opts: [
       { text: 'Menghubungi keduanya secara personal untuk mengecek kendala teknis, menyepakati tenggat antara yang jelas, dan membagi format template agar lebih cepat diisi', score: 5 },
@@ -827,6 +1142,28 @@ const tkpQuestions = [
       { text: 'Menunda laporan kegiatan tanpa batas waktu hingga mereka menyerahkan sendiri', score: 2 }
     ],
     exp: 'Skor 5: Komunikasi kolaboratif, pemetaan kendala, dan penyediaan instrumen kerja yang memudahkan mencerminkan kepemimpinan jejaring kerja yang efektif.'
+  },
+  {
+    sub: 'TKP — Sosial Budaya',
+    q: 'Anda ditempatkan di daerah dengan bahasa daerah dan tradisi komunikasi yang berbeda dari daerah asal Anda, sehingga terkadang terjadi salah paham dengan masyarakat setempat. Langkah Anda adalah...',
+    opts: [
+      { text: 'Mempelajari kosakata dasar serta etika komunikasi setempat dan melibatkan tokoh/rekan lokal sebagai jembatan saat sosialisasi program', score: 5 },
+      { text: 'Tetap berkomunikasi dengan gaya bahasa asal dan meminta warga menyesuaikan diri', score: 2 },
+      { text: 'Mengurangi interaksi langsung dengan warga agar terhindar dari salah paham', score: 1 },
+      { text: 'Mengajukan mutasi pulang ke daerah asal secepat mungkin', score: 3 }
+    ],
+    exp: 'Skor 5: Kepekaan sosial budaya dan kemauan beradaptasi aktif meningkatkan efektivitas pelayanan publik di lingkungan multikultural.'
+  },
+  {
+    sub: 'TKP — Profesionalisme',
+    q: 'Atasan memberikan dua tugas mendesak secara bersamaan dengan tenggat waktu pada sore hari ini, sementara kapasitas waktu Anda terbatas jika dikerjakan tanpa prioritas. Sikap Anda adalah...',
+    opts: [
+      { text: 'Memetakan tingkat urgensi kedua tugas, berkoordinasi dengan atasan untuk menyepakati urutan prioritas, dan menyelesaikannya secara terukur tepat waktu', score: 5 },
+      { text: 'Mengerjakan keduanya secara tergesa-gesa tanpa memeriksa ketelitian hasil', score: 3 },
+      { text: 'Menolak salah satu tugas secara sepihak tanpa konfirmasi', score: 1 },
+      { text: 'Menunda pekerjaan hingga besok pagi dengan alasan beban kerja berlebih', score: 2 }
+    ],
+    exp: 'Skor 5: Profesionalisme ditunjukkan melalui manajemen prioritas, komunikasi asertif dengan pimpinan, dan menjaga kualitas output.'
   },
   {
     sub: 'TKP — Anti-Radikalisme',
@@ -838,10 +1175,21 @@ const tkpQuestions = [
       { text: 'Berdebat keras di depan umum hingga memicu keributan kantor', score: 2 }
     ],
     exp: 'Skor 5: ASN wajib setia dan taat pada Pancasila, UUD 1945, dan pemerintah yang sah, serta menjaga lingkungan kerja tetap kondusif dan taat hukum.'
+  },
+  {
+    sub: 'TKP — Adaptasi TIK & Keamanan Data',
+    q: 'Saat bekerja dari luar kantor menggunakan jaringan Wi-Fi publik, Anda perlu mengakses dasbor data layanan instansi. Langkah paling tepat adalah...',
+    opts: [
+      { text: 'Menggunakan koneksi pribadi/VPN resmi instansi, mengaktifkan autentikasi dua faktor, dan memastikan keluar (logout) setelah selesai', score: 5 },
+      { text: 'Langsung masuk menggunakan Wi-Fi terbuka tanpa pengamanan tambahan agar cepat', score: 1 },
+      { text: 'Menyimpan kata sandi dasbor di peramban perangkat umum', score: 2 },
+      { text: 'Mengirimkan file data mentah melalui aplikasi pesan tanpa enkripsi', score: 3 }
+    ],
+    exp: 'Skor 5: Literasi digital ASN mencakup kesadaran menjaga kerahasiaan dan keamanan data instansi saat bekerja secara fleksibel.'
   }
 ];
 
-// TAB 6: SKB Profesi
+// TAB 6: SKB Profesi Diperkaya
 const skbBank = {
   guru: [
     {
@@ -857,6 +1205,20 @@ const skbBank = {
       opts: ['Hanya menuliskan nilai angka di pojok lembar kerja', 'Menjelaskan bagian yang sudah tepat, letak kekeliruan spesifik, dan langkah perbaikan konkret', 'Membandingkan nilai murid dengan peringkat terendah di kelas', 'Memberikan cap "Sudah Dinilai" tanpa catatan'],
       ans: 1,
       exp: 'Umpan balik deskriptif membantu murid memahami posisi capaian belajarnya dan cara memperbaikinya secara mandiri.'
+    },
+    {
+      sub: 'SKB Guru — Pengelolaan Kelas Inklusif',
+      q: 'Ketika terdapat peserta didik dengan hambatan belajar di kelas reguler, penyesuaian tujuan, materi, proses, dan penilaian pembelajaran yang disusun guru bersama tim sekolah dituangkan dalam...',
+      opts: ['Program Pembelajaran Individual (PPI)', 'Tata Tertib Sekolah Umum', 'Buku Piket Harian Guru', 'Laporan Keuangan Komite'],
+      ans: 0,
+      exp: 'Program Pembelajaran Individual (PPI) dirancang khusus menyesuaikan kebutuhan dan potensi peserta didik berkebutuhan khusus.'
+    },
+    {
+      sub: 'SKB Guru — Pembelajaran Mendalam (Deep Learning)',
+      q: 'Ciri utama aktivitas pembelajaran yang mendorong pemahaman mendalam (deep learning) pada peserta didik adalah...',
+      opts: ['Menghafal definisi buku teks secara kata per kata tanpa konteks', 'Menghubungkan konsep lintas materi untuk memecahkan masalah nyata dan merefleksikan proses berpikirnya', 'Menyalin catatan papan tulis selama jam pelajaran penuh', 'Mengerjakan soal pilihan ganda ingatan tingkat rendah saja'],
+      ans: 1,
+      exp: 'Pembelajaran mendalam menekankan pemahaman bermakna (meaningful), berkesadaran (mindful), dan menggembirakan (joyful) untuk transfer pengetahuan ke situasi nyata.'
     }
   ],
   teknis: [
@@ -866,6 +1228,20 @@ const skbBank = {
       opts: ['Rumit agar hanya dipahami pejabat struktural', 'Jelas, terukur, efisien, dan mudah dipahami pelaksana maupun pengguna layanan', 'Berubah setiap minggu tanpa dokumentasi', 'Mengutamakan prosedur berlapis tanpa batas waktu'],
       ans: 1,
       exp: 'SOP pelayanan publik harus memberikan kepastian alur, waktu, dan standar mutu secara jelas dan terukur.'
+    },
+    {
+      sub: 'SKB Teknis — Sistem Pemerintahan Berbasis Elektronik (SPBE)',
+      q: 'Tujuan utama interoperabilitas data antarinstansi dalam penerapan SPBE adalah...',
+      opts: ['Membuat setiap instansi membangun aplikasi yang terisolasi satu sama lain', 'Memungkinkan pertukaran dan pemanfaatan data secara terpadu sehingga masyarakat tidak perlu berulang kali mengunggah dokumen yang sama', 'Menambah biaya pemeliharaan server terpisah di tiap unit', 'Membatasi akses layanan daring hanya pada jam kerja'],
+      ans: 1,
+      exp: 'Interoperabilitas data memangkas duplikasi data dan mempercepat layanan publik terintegrasi.'
+    },
+    {
+      sub: 'SKB Teknis — Pengelolaan Arsip Dinamis',
+      q: 'Arsip dinamis yang frekuensi penggunaannya sudah menurun namun masih memiliki nilai guna hukum atau administrasi sementara disimpan pada unit kearsipan sebagai...',
+      opts: ['Arsip inaktif', 'Arsip statis nasional', 'Arsip musnah', 'Arsip pribadi pegawai'],
+      ans: 0,
+      exp: 'Arsip dinamis terdiri atas arsip aktif (masih sering digunakan) dan arsip inaktif (frekuensi penggunaan telah menurun).'
     }
   ],
   nakes: [
@@ -875,6 +1251,20 @@ const skbBank = {
       opts: ['Melakukan identifikasi pasien menggunakan minimal dua identitas (nama lengkap dan tanggal lahir/nomor rekam medis)', 'Langsung memberikan tindakan agar antrean cepat berkurang', 'Menanyakan nomor antrean loket pendaftaran', 'Menunggu keluarga pasien keluar ruangan'],
       ans: 0,
       exp: 'Identifikasi pasien dengan minimal dua identitas sah mencegah kesalahan prosedur maupun kesalahan pemberian obat.'
+    },
+    {
+      sub: 'SKB Kesehatan — Pencegahan dan Pengendalian Infeksi (PPI)',
+      q: 'Lima momen kebersihan tangan (Five Moments for Hand Hygiene) menurut WHO mencakup saat berikut, KECUALI...',
+      opts: ['Sebelum menyentuh pasien', 'Setelah terkena cairan tubuh pasien', 'Hanya saat akhir jam dinas sebelum pulang ke rumah', 'Setelah menyentuh lingkungan sekitar pasien'],
+      ans: 2,
+      exp: 'Kebersihan tangan wajib dilakukan pada kelima momen klinis selama merawat pasien, bukan hanya di akhir jam dinas.'
+    },
+    {
+      sub: 'SKB Kesehatan — Komunikasi Efektif (SBAR)',
+      q: 'Dalam metode komunikasi serah terima pasien SBAR (Situation, Background, Assessment, Recommendation), komponen "Assessment" berisi...',
+      opts: ['Hasil pengkajian kondisi klinis terkini dan analisis masalah pasien', 'Nomor telepon keluarga penanggung jawab', 'Jadwal libur perawat jaga berikutnya', 'Biaya administrasi rawat inap'],
+      ans: 0,
+      exp: 'Assessment memuat hasil pemeriksaan tanda vital, kondisi klinis terbaru, serta penilaian tenaga kesehatan terhadap masalah pasien.'
     }
   ]
 };

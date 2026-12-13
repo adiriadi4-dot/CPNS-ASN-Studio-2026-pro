@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPNS / ASN Studio 2026 — PRO Edition</title>
+<style>
+  :root {
+    --primary: #0f3d68;
+    --primary-light: #1e5b94;
+    --gold: #d97706;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  header {
+    background: linear-gradient(135deg, #092744, var(--primary-light));
+    color: #fff; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .header-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand h1 { font-size: 1.38rem; font-weight: 800; }
+  .brand p { font-size: 0.85rem; opacity: 0.9; }
+  .badge-pro {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 3px 10px;
+    border-radius: 99px; font-size: 0.72rem; font-weight: 800; vertical-align: middle; margin-left: 6px;
+  }
+  .score-pill {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 14px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+  }
+
+  .nav-tabs {
+    max-width: 1120px; margin: 16px auto; display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px;
+  }
+  .tab-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 10px 14px;
+    border-radius: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer; white-space: nowrap; transition: 0.2s;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  .card h2 { font-size: 1.15rem; color: var(--primary); margin-bottom: 6px; }
+  .card p.sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; color: #334155; }
+  input, select, textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.9rem; margin-bottom: 12px; background: #fff;
+  }
+  .btn {
+    background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px;
+    font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: var(--primary-light); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-gold { background: var(--gold); color: #fff; }
+
+  .alert { padding: 12px; border-radius: 8px; font-size: 0.86rem; margin-top: 10px; }
+  .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
+  .alert-warn { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+
+  .quiz-box { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #f8fafc; }
+  .quiz-meta { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px; }
+  .quiz-q { font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border);
+    padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.88rem;
+  }
+  .opt-btn:hover { border-color: var(--primary); background: #f1f5f9; }
+  .opt-btn.selected-good { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .opt-btn.selected-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+  .explanation { display: none; margin-top: 10px; padding: 12px; background: #fff; border-left: 4px solid var(--primary); border-radius: 6px; font-size: 0.86rem; }
+
+  .flashcard {
+    background: linear-gradient(135deg, #ffffff, #f8fafc); border: 2px solid var(--primary);
+    border-radius: 12px; padding: 24px; min-height: 165px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 12px;
+  }
+  .flashcard .tag { font-size: 0.75rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .flashcard .content { font-size: 1rem; font-weight: 600; color: var(--text); }
+
+  .checklist-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+  .checklist-item input { width: auto; margin: 0; }
+  .timer-display { font-size: 2.5rem; font-weight: 800; color: var(--primary); text-align: center; margin: 12px 0; font-variant-numeric: tabular-nums; }
+  footer { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 28px; padding: 0 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>CPNS / ASN Studio 2026 <span class="badge-pro">PRO EDITION</span></h1>
+      <p>Paket Lengkap Tanpa Batas: Berkas Anti-TMS, Kalkulator Integrasi, TWK-TIU-TKP 2026, SKB &amp; Microteaching</p>
+    </div>
+    <div class="score-pill">Skor Latihan Sesi Ini: <span id="liveScore">0</span> Poin</div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS</button>
+  <button class="tab-btn" onclick="switchTab('tab-kalkulator', this)">2. Kalkulator Peluang &amp; Skor</button>
+  <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK</button>
+  <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU</button>
+  <button class="tab-btn" onclick="switchTab('tab-tkp', this)">5. Latihan TKP</button>
+  <button class="tab-btn" onclick="switchTab('tab-skb', this)">6. Latihan SKB + AI</button>
+  <button class="tab-btn" onclick="switchTab('tab-wawancara', this)">7. Wawancara &amp; Microteaching</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: BERKAS ANTI-TMS -->
+  <section id="tab-berkas" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Kompres &amp; Resize Foto/Scan Dokumen (100% Lokal)</h2>
+        <p class="sub">Pemrosesan murni di peramban (tanpa unggah ke server) menjaga keamanan KTP, Pasfoto, dan Ijazah Anda.</p>
+        <label>Pilih File Gambar (JPG/PNG):</label>
+        <input type="file" id="imgInput" accept="image/jpeg,image/png">
+        <label>Target Ukuran Maksimal (KB):</label>
+        <select id="targetKb">
+          <option value="200">Maksimal 200 KB (Pasfoto / KTP)</option>
+          <option value="500">Maksimal 500 KB (Scan Dokumen)</option>
+          <option value="800">Maksimal 800 KB (Ijazah / Transkrip)</option>
+        </select>
+        <button class="btn" onclick="compressImage()">Kompres &amp; Unduh Tanpa Batas</button>
+        <div id="compressStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Generator Surat Lamaran &amp; Pernyataan Resmi (Tanpa Watermark)</h2>
+        <p class="sub">Isi biodata di bawah untuk menghasilkan surat siap cetak dalam format dokumen Word (.DOC) atau teks.</p>
+        <label>Nama Lengkap &amp; Gelar:</label>
+        <input type="text" id="namaPelamar" placeholder="Contoh: Ahmad Fauzi, S.Pd.">
+        <label>NIK / Tempat, Tanggal Lahir:</label>
+        <input type="text" id="ttlPelamar" placeholder="Contoh: Mataram, 14 Mei 1998">
+        <label>Instansi Tujuan:</label>
+        <input type="text" id="instansiTujuan" placeholder="Contoh: Kementerian Pendidikan Dasar dan Menengah">
+        <label>Jabatan yang Dilamar:</label>
+        <input type="text" id="jabatanDilamar" placeholder="Contoh: Ahli Pertama - Guru Seni Budaya">
+        <label>Kualifikasi Pendidikan:</label>
+        <input type="text" id="pendidikanPelamar" placeholder="Contoh: S-1 Pendidikan Seni Rupa">
+        <button class="btn" onclick="generateSuratDoc()">Unduh Surat Lamaran (.DOC)</button>
+        <div id="suratStatus"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Checklist Verifikasi Berkas Anti-TMS</h2>
+      <p class="sub">Daftar periksa wajib sebelum unggah akhir di portal pendaftaran.</p>
+      <div id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: KALKULATOR PELUANG & SKOR -->
+  <section id="tab-kalkulator" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Kalkulator Rasio Keketatan Formasi (Aturan 3x Kuota)</h2>
+        <p class="sub">Hitung peluang lolos ke tahap SKB berdasarkan jumlah formasi dan pelamar.</p>
+        <label>Jumlah Kebutuhan / Kuota Formasi:</label>
+        <input type="number" id="kuotaFormasi" value="5" min="1">
+        <label>Estimasi Jumlah Pelamar Memenuhi Syarat:</label>
+        <input type="number" id="jumlahPelamar" value="120" min="1">
+        <button class="btn" onclick="hitungKeketatan()">Hitung Peluang SKB</button>
+        <div id="hasilKeketatan"></div>
+      </div>
+
+      <div class="card">
+        <h2>Simulasi Skor Akhir SKD (40%) + SKB (60%)</h2>
+        <p class="sub">Cek ambang batas SKD 2026 (TWK &ge; 65, TIU &ge; 80, TKP &ge; 166) dan proyeksi nilai integrasi.</p>
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label>Skor TWK (Maks 150):</label>
+            <input type="number" id="skorTwk" value="105" min="0" max="150">
+          </div>
+          <div>
+            <label>Skor TIU (Maks 175):</label>
+            <input type="number" id="skorTiu" value="130" min="0" max="175">
+          </div>
+        </div>
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label>Skor TKP (Maks 225):</label>
+            <input type="number" id="skorTkp" value="192" min="0" max="225">
+          </div>
+          <div>
+            <label>Target Skor SKB (Skala 100):</label>
+            <input type="number" id="skorSkb" value="82" min="0" max="100">
+          </div>
+        </div>
+        <button class="btn" onclick="hitungIntegrasi()">Hitung Nilai Akhir Integrasi</button>
+        <div id="hasilIntegrasi"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Uji Simulasi CAT SKD Penuh (110 Soal / 100 Menit)</h2>
+      <p class="sub">Gunakan bot Simulasi CAT SKD CPNS untuk menguji manajemen waktu penuh 100 menit.</p>
+      <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="btn">Buka Simulasi CAT SKD CPNS (@cat_skd_bot) &rarr;</a>
+    </div>
+  </section>
+
+  <!-- TAB 3: PELATIH TWK -->
+  <section id="tab-twk" class="tab-panel">
+    <div class="card">
+      <h2>Flashcard Penalaran TWK Lengkap (Kisi-Kisi 2026)</h2>
+      <p class="sub">Klik kartu untuk membalik studi kasus Empat Konsensus Kebangsaan, Integritas, Bela Negara, dan Bahasa Indonesia.</p>
+      <div class="flashcard" id="twkCard" onclick="flipCard()">
+        <div class="tag" id="fcTag">KARTU 1 / 6 — KLIK UNTUK LIHAT ANALISIS</div>
+        <div class="content" id="fcText"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-outline" onclick="prevCard()">&larr; Sebelumnya</button>
+        <button class="btn" onclick="nextCard()">Kartu Berikutnya &rarr;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Bank Soal TWK HOTS 2026</h2>
+      <p class="sub">Seluruh soal mengacu pada pembaruan materi Empat Konsensus Kebangsaan &amp; Bahasa Indonesia 2026.</p>
+      <div id="twkQuizList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: LATIHAN TIU -->
+  <section id="tab-tiu" class="tab-panel">
+    <div class="card">
+      <h2>Bank Soal TIU — Kisi-Kisi Terbaru 2026</h2>
+      <p class="sub">Mencakup Penalaran Induktif (Verbal), Deret &amp; Perbandingan Kuantitatif 3 Data (Numerik), serta Penalaran Matriks (Figural).</p>
+      <div id="tiuQuizList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: LATIHAN TKP -->
+  <section id="tab-tkp" class="tab-panel">
+    <div class="card">
+      <h2>Bank Soal TKP (Sistem Skor Bertingkat 1–5)</h2>
+      <p class="sub">Latihan skenario Adaptasi TIK, Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti-Radikalisme.</p>
+      <div id="tkpQuizList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: LATIHAN SKB + GENERATOR AI -->
+  <section id="tab-skb" class="tab-panel">
+    <div class="card">
+      <h2>Bank Soal SKB Spesifik Formasi</h2>
+      <p class="sub">Pilih rumpun jabatan untuk berlatih soal kompetensi bidang.</p>
+      <label>Pilih Rumpun Formasi:</label>
+      <select id="skbCategory" onchange="renderSkb()">
+        <option value="guru">Tenaga Pendidik / Guru (Pedagogik, Kurikulum &amp; Asesmen)</option>
+        <option value="teknis">Teknis &amp; Administrasi Pemerintahan</option>
+        <option value="nakes">Tenaga Kesehatan (Keselamatan Pasien &amp; Etika Klinis)</option>
+      </select>
+      <div id="skbQuizList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Generator Soal SKB Otomatis Sesuai Kisi-Kisi Jabatan (Gemini AI)</h2>
+      <p class="sub">Masukkan nama jabatan/kisi-kisi PermenPANRB Anda dan API Key Gemini gratis dari Google AI Studio untuk membuat soal latihan SKB tak terbatas.</p>
+      <div class="grid-2">
+        <div>
+          <label>Jabatan / Topik Kisi-Kisi SKB:</label>
+          <input type="text" id="aiSkbTopic" placeholder="Contoh: Ahli Pertama Pranata Komputer - Basis Data & Keamanan Jaringan">
+        </div>
+        <div>
+          <label>Gemini API Key (Opsional, tersimpan lokal di browser Anda):</label>
+          <input type="password" id="geminiApiKey" placeholder="Tempel AIzaSy... di sini">
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="generateAiSkb()">Buat 3 Soal Latihan SKB Baru</button>
+      <div id="aiSkbResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 7: WAWANCARA & MICROTEACHING -->
+  <section id="tab-wawancara" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Timer Simulasi Microteaching / Presentasi</h2>
+        <p class="sub">Latih manajemen waktu presentasi atau praktik mengajar (alarm peringatan di sisa 2 menit terakhir).</p>
+        <label>Durasi Simulasi (Menit):</label>
+        <select id="durasiTimer">
+          <option value="420">7 Menit (Microteaching Cepat)</option>
+          <option value="600" selected>10 Menit (Standar SKB Praktik)</option>
+          <option value="900">15 Menit (Presentasi Makalah)</option>
+        </select>
+        <div class="timer-display" id="timerDisplay">10:00</div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="btn" onclick="startTimer()">Mulai</button>
+          <button class="btn btn-outline" onclick="pauseTimer()">Jeda</button>
+          <button class="btn btn-outline" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Simulasi Pertanyaan Wawancara BerAKHLAK &amp; Rubrik Mandiri</h2>
+        <p class="sub">Klik setiap pertanyaan untuk membuka struktur jawaban ideal dan poin penilaian pewawancara.</p>
+        <div id="wawancaraList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  CPNS / ASN Studio 2026 PRO Edition &mdash; Lisensi Penggunaan Pribadi. Alat bantu latihan mandiri &amp; persiapan administrasi seleksi ASN.
+</footer>
+
+<script>
+let liveScore = 0;
+function addScore(pts) {
+  liveScore += pts;
+  document.getElementById('liveScore').textContent = liveScore;
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// TAB 1: Kompres Gambar Lokal
+function compressImage() {
+  const fileInput = document.getElementById('imgInput');
+  const status = document.getElementById('compressStatus');
+  if (!fileInput.files || !fileInput.files[0]) {
+    status.innerHTML = '<div class="alert alert-warn">Pilih file gambar JPG atau PNG terlebih dahulu.</div>';
+    return;
+  }
+  const file = fileInput.files[0];
+  const targetBytes = parseInt(document.getElementById('targetKb').value, 10) * 1024;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      let width = img.width;
+      let height = img.height;
+      const maxDim = 1200;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) { height = Math.round(height * maxDim / width); width = maxDim; }
+        else { width = Math.round(width * maxDim / height); height = maxDim; }
+      }
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, width, height);
+
+      let quality = 0.88;
+      let dataUrl = canvas.toDataURL('image/jpeg', quality);
+      while (dataUrl.length * 0.75 > targetBytes && quality > 0.2) {
+        quality -= 0.08;
+        dataUrl = canvas.toDataURL('image/jpeg', quality);
+      }
+      const finalKb = Math.round((dataUrl.length * 0.75) / 1024);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'CPNS_PRO_Berkas_' + finalKb + 'KB.jpg';
+      a.click();
+      status.innerHTML = `<div class="alert alert-success">Berhasil dikompres menjadi <strong>${finalKb} KB</strong> dan otomatis terunduh!</div>`;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+// TAB 1: Generator Surat .DOC Tanpa Watermark
+function generateSuratDoc() {
+  const nama = document.getElementById('namaPelamar').value || 'Ahmad Fauzi, S.Pd.';
+  const ttl = document.getElementById('ttlPelamar').value || 'Mataram, 14 Mei 1998';
+  const instansi = document.getElementById('instansiTujuan').value || 'Kementerian Pendidikan Dasar dan Menengah';
+  const jabatan = document.getElementById('jabatanDilamar').value || 'Ahli Pertama - Guru';
+  const pendidikan = document.getElementById('pendidikanPelamar').value || 'S-1 Pendidikan';
+
+  const htmlDoc = `
+  <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
+  <head><meta charset='utf-8'><title>Surat Lamaran CPNS</title></head>
+  <body style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;margin:2cm;">
+    <p>Perihal : Lamaran Seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026</p>
+    <p>Yth. Pimpinan ${instansi}<br>di Tempat</p>
+    <p>Dengan hormat,<br>Saya yang bertanda tangan di bawah ini:</p>
+    <table style="border-collapse:collapse;margin-left:15px;">
+      <tr><td style="width:190px;">Nama</td><td>: ${nama}</td></tr>
+      <tr><td>Tempat, Tanggal Lahir</td><td>: ${ttl}</td></tr>
+      <tr><td>Kualifikasi Pendidikan</td><td>: ${pendidikan}</td></tr>
+      <tr><td>Jabatan yang Dilamar</td><td>: ${jabatan}</td></tr>
+    </table>
+    <p>Dengan ini mengajukan permohonan untuk mengikuti seleksi Calon Pegawai Negeri Sipil di lingkungan ${instansi}. Sebagai bahan pertimbangan, bersama ini saya lampirkan dokumen persyaratan yang telah diunggah sesuai ketentuan pendaftaran.</p>
+    <p>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</p>
+    <div style="margin-left:320px;margin-top:30px;">
+      <p>Hormat saya,<br><br><i>(e-Meterai &amp; Tanda Tangan)</i><br><br><strong>${nama}</strong></p>
+    </div>
+  </body></html>`;
+
+  const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Surat_Lamaran_CPNS_2026.doc';
+  a.click();
+  document.getElementById('suratStatus').innerHTML = '<div class="alert alert-success">Surat lamaran resmi (.DOC) berhasil diunduh tanpa watermark!</div>';
+}
+
+// TAB 1: Checklist
+const checklistItems = [
+  'Pasfoto terbaru latar belakang merah (format JPG, maks. 200 KB, berpakaian formal rapi)',
+  'Scan KTP asli atau Surat Keterangan Perekaman Kependudukan yang masih berlaku',
+  'Scan Ijazah asli sesuai kualifikasi jabatan (bukan Surat Keterangan Lulus kecuali diizinkan instansi)',
+  'Scan Transkrip Nilai asli lengkap seluruh halaman dalam satu file PDF',
+  'Surat Lamaran & Surat Pernyataan sesuai format instansi + e-Meterai sah (tidak ditimpa tanda tangan)',
+  'Sertifikat Akreditasi Perguruan Tinggi & Program Studi pada tahun kelulusan'
+];
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('cpns_pro_checklist') || '{}');
+  const container = document.getElementById('checklistContainer');
+  container.innerHTML = checklistItems.map((item, idx) => `
+    <label class="checklist-item">
+      <input type="checkbox" ${saved[idx] ? 'checked' : ''} onchange="toggleCheck(${idx}, this.checked)">
+      <span>${item}</span>
+    </label>
+  `).join('');
+}
+function toggleCheck(idx, val) {
+  const saved = JSON.parse(localStorage.getItem('cpns_pro_checklist') || '{}');
+  saved[idx] = val;
+  localStorage.setItem('cpns_pro_checklist', JSON.stringify(saved));
+}
+
+// TAB 2: Kalkulator
+function hitungKeketatan() {
+  const kuota = Math.max(1, parseInt(document.getElementById('kuotaFormasi').value || '1', 10));
+  const pelamar = Math.max(1, parseInt(document.getElementById('jumlahPelamar').value || '1', 10));
+  const tiketSkb = kuota * 3;
+  const rasio = (pelamar / kuota).toFixed(1);
+  const peluangSkb = Math.min(100, ((tiketSkb / pelamar) * 100)).toFixed(1);
+  document.getElementById('hasilKeketatan').innerHTML = `
+    <div class="alert alert-info">
+      <strong>Rasio Keketatan Akhir:</strong> 1 : ${rasio}<br>
+      <strong>Kuota Lolos ke SKB (3x Formasi):</strong> ${tiketSkb} peserta terbaik yang lolos Passing Grade.<br>
+      <strong>Estimasi Peluang Masuk Tahap SKB:</strong> ${peluangSkb}%
+    </div>`;
+}
+
+function hitungIntegrasi() {
+  const twk = parseFloat(document.getElementById('skorTwk').value || '0');
+  const tiu = parseFloat(document.getElementById('skorTiu').value || '0');
+  const tkp = parseFloat(document.getElementById('skorTkp').value || '0');
+  const skb = parseFloat(document.getElementById('skorSkb').value || '0');
+  const totalSkd = twk + tiu + tkp;
+  const lulusPg = (twk >= 65 && tiu >= 80 && tkp >= 166);
+  const nilaiSkd100 = (totalSkd / 550) * 100;
+  const nilaiAkhir = (nilaiSkd100 * 0.4) + (skb * 0.6);
+
+  document.getElementById('hasilIntegrasi').innerHTML = `
+    <div class="alert ${lulusPg ? 'alert-success' : 'alert-warn'}">
+      <strong>Total Skor SKD:</strong> ${totalSkd} / 550 (${lulusPg ? 'MEMENUHI AMBANG BATAS UMUM' : 'BELUM MEMENUHI AMBANG BATAS: TWK>=65, TIU>=80, TKP>=166'})<br>
+      <strong>Kontribusi SKD (40%):</strong> ${(nilaiSkd100 * 0.4).toFixed(2)}<br>
+      <strong>Kontribusi SKB (60%):</strong> ${(skb * 0.6).toFixed(2)}<br>
+      <strong>Proyeksi Nilai Akhir Integrasi:</strong> ${nilaiAkhir.toFixed(2)}
+    </div>`;
+}
+
+// TAB 3: Flashcards TWK Lengkap
+const twkCardsData = [
+  {
+    front: 'KASUS 1 (Empat Konsensus Kebangsaan): Sebuah unit pelayanan mengutamakan pemohon yang berasal dari daerah asal yang sama dengan petugas loket.',
+    back: 'ANALISIS: Melanggar prinsip Bhinneka Tunggal Ika dan Sila ke-5 Pancasila. ASN wajib memberikan pelayanan setara tanpa diskriminasi suku, asal daerah, maupun golongan.'
+  },
+  {
+    front: 'KASUS 2 (Integritas & Antikorupsi): Rekan tim menawarkan uang terima kasih dari vendor pengadaan karena proses verifikasi selesai tepat waktu.',
+    back: 'ANALISIS: Termasuk gratifikasi yang wajib ditolak secara tegas dan dilaporkan ke Unit Pengendalian Gratifikasi (UPG), meskipun pekerjaan dilakukan sesuai prosedur.'
+  },
+  {
+    front: 'KASUS 3 (Bahasa Indonesia - Kisi 2026): Mengapa kalimat "Bagi seluruh peserta diharapkan hadir tepat waktu" tidak efektif?',
+    back: 'ANALISIS: Penggunaan preposisi "Bagi" di awal kalimat menghilangkan fungsi subjek. Perbaikan: hilangkan kata "Bagi" sehingga "Seluruh peserta" menjadi subjek kalimat.'
+  },
+  {
+    front: 'KASUS 4 (Bela Negara Profesi): Bagaimana wujud bela negara seorang ASN tenaga teknis/pendidik di era disrupsi digital?',
+    back: 'ANALISIS: Menjaga keamanan data negara/publik, menangkal disinformasi pemecah belah bangsa, serta meningkatkan kompetensi profesional demi daya saing nasional.'
+  },
+  {
+    front: 'KASUS 5 (UUD NRI 1945 - Kewenangan Lembaga): Lembaga manakah yang berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD 1945?',
+    back: 'ANALISIS: Mahkamah Konstitusi (Pasal 24C ayat (1) UUD NRI 1945), selain menguji undang-undang terhadap UUD, memutus pembubaran parpol, dan perselisihan hasil pemilu.'
+  },
+  {
+    front: 'KASUS 6 (Nasionalisme): Mengutamakan penggunaan produk dalam negeri dalam pengadaan barang/jasa pemerintah sesuai ketentuan TKDN.',
+    back: 'ANALISIS: Mendorong kemandirian ekonomi nasional dan memperkuat ketahanan ekonomi dalam bingkai NKRI.'
+  }
+];
+let fcIdx = 0;
+let fcFlipped = false;
+
+function renderTwkCards() {
+  document.getElementById('fcTag').textContent = `KARTU ${fcIdx + 1} / ${twkCardsData.length} — KLIK UNTUK MEMBALIK`;
+  document.getElementById('fcText').textContent = fcFlipped ? twkCardsData[fcIdx].back : twkCardsData[fcIdx].front;
+}
+function flipCard() { fcFlipped = !fcFlipped; renderTwkCards(); }
+function nextCard() { fcIdx = (fcIdx + 1) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
+function prevCard() { fcIdx = (fcIdx - 1 + twkCardsData.length) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
+
+const twkQuestions = [
+  {
+    sub: 'TWK — Empat Konsensus Kebangsaan (2026)',
+    q: 'Dalam rapat penyusunan program kerja kelurahan, muncul usulan meniadakan kegiatan lintas umat beragama demi efisiensi anggaran, padahal kegiatan tersebut selama ini meredam potensi gesekan sosial. Sikap paling tepat sebagai ASN adalah...',
+    opts: [
+      'Menyetujui penghapusan kegiatan karena efisiensi anggaran adalah prioritas utama',
+      'Mempertahankan ruang dialog dan kolaborasi lintas warga dengan skema pembiayaan yang lebih hemat dan partisipatif',
+      'Menyerahkan sepenuhnya kepada ketua RT tanpa keterlibatan perangkat kelurahan',
+      'Mengganti kegiatan dengan acara internal khusus pegawai kelurahan'
+    ],
+    ans: 1,
+    exp: 'Menjaga kohesi sosial dan harmoni dalam keberagaman merupakan wujud nyata pengamalan Empat Konsensus Kebangsaan sekaligus efektivitas pengelolaan sumber daya.'
+  },
+  {
+    sub: 'TWK — Bahasa Indonesia (Evaluasi Informasi 2026)',
+    q: 'Cermati kalimat: "Untuk meningkatkan kualitas layanan, maka setiap unit kerja wajib memperbarui standar operasional prosedur." Perbaikan kalimat tersebut agar baku adalah...',
+    opts: [
+      'Menghilangkan kata "maka" karena anak kalimat keterangan tujuan sudah didahului kata "Untuk"',
+      'Mengganti kata "wajib" menjadi "harus wajib"',
+      'Menambahkan kata "adalah" sebelum kata "wajib"',
+      'Mengubah "standar operasional prosedur" menjadi "SOP-SOP"'
+    ],
+    ans: 0,
+    exp: 'Dalam kalimat majemuk bertingkat yang diawali konjungsi keterangan tujuan ("Untuk..."), tidak boleh diikuti kata penghubung "maka" pada induk kalimat.'
+  },
+  {
+    sub: 'TWK — Integritas & Akuntabilitas',
+    q: 'Saat menyusun laporan realisasi kegiatan, Anda menemukan sisa anggaran perjalanan dinas sebesar Rp750.000 yang belum terpakai. Langkah yang paling berintegritas adalah...',
+    opts: [
+      'Membagikan sisa dana secara merata kepada anggota tim yang ikut bertugas',
+      'Mengembalikan sisa dana ke kas negara sesuai prosedur pertanggungjawaban keuangan',
+      'Menggunakan sisa dana untuk membeli perlengkapan rapat tanpa bukti kuitansi',
+      'Menyimpannya sebagai dana cadangan pribadi untuk kegiatan bulan depan'
+    ],
+    ans: 1,
+    exp: 'Sisa dana perjalanan dinas wajib dipertanggungjawabkan secara transparan dan disetorkan kembali ke kas negara sesuai ketentuan pengelolaan keuangan negara.'
+  },
+  {
+    sub: 'TWK — Nasionalisme & Bela Negara',
+    q: 'Di grup percakapan lingkungan tempat tinggal beredar pesan berantai yang mendiskreditkan kelompok masyarakat tertentu tanpa sumber jelas. Peran ASN yang mencerminkan kesadaran berbangsa dan bernegara adalah...',
+    opts: [
+      'Meneruskan pesan tersebut ke grup kantor agar rekan kerja ikut waspada',
+      'Memverifikasi kebenaran informasi, meluruskan dengan data resmi secara santun, dan mengingatkan bahaya hoaks',
+      'Keluar dari seluruh grup warga agar tidak terlibat urusan sosial',
+      'Membalas pesan dengan komentar emosional terhadap pengirim'
+    ],
+    ans: 1,
+    exp: 'ASN berperan sebagai perekat dan pemersatu bangsa dengan meredam disinformasi berbasis fakta dan komunikasi yang menyejukkan.'
+  }
+];
+
+// TAB 4: TIU 2026 Lengkap
+const tiuQuestions = [
+  {
+    sub: 'TIU Verbal — Penalaran Induktif (Kisi-Kisi 2026)',
+    q: 'Empat puskesmas yang menerapkan sistem pendaftaran antrean daring mencatat penurunan keluhan pasien hingga 40% dalam dua bulan. Simpulan induktif yang paling tepat adalah...',
+    opts: [
+      'Semua puskesmas di seluruh provinsi pasti bebas keluhan jika memakai sistem daring',
+      'Penerapan pendaftaran antrean daring cenderung efektif menekan keluhan pasien di puskesmas',
+      'Pasien tidak lagi membutuhkan tenaga medis jika pendaftaran dilakukan secara daring',
+      'Keluhan pasien hanya terjadi pada puskesmas yang berada di wilayah perkotaan'
+    ],
+    ans: 1,
+    exp: 'Penalaran induktif menarik kecenderungan umum yang didukung fakta pengamatan tanpa membuat generalisasi mutlak ("pasti" atau "semua").'
+  },
+  {
+    sub: 'TIU Numerik — Perbandingan Kuantitatif 3 Data (Kisi-Kisi 2026)',
+    q: 'Diketahui x adalah harga 1 buku setelah diskon 20% dari harga awal Rp50.000, y = Rp42.000, dan z = rata-rata dari x dan y. Urutan nilai dari yang terkecil ke terbesar adalah...',
+    opts: [
+      'x < z < y',
+      'y < z < x',
+      'z < x < y',
+      'x < y < z'
+    ],
+    ans: 0,
+    exp: 'x = 80% x Rp50.000 = Rp40.000. y = Rp42.000. z = (40.000 + 42.000)/2 = Rp41.000. Maka x (40.000) < z (41.000) < y (42.000).'
+  },
+  {
+    sub: 'TIU Numerik — Deret Angka',
+    q: 'Tentukan angka berikutnya pada deret: 3, 7, 16, 35, 74, ...',
+    opts: ['148', '151', '153', '155'],
+    ans: 2,
+    exp: 'Pola: (n x 2) + 1, +2, +3, +4, +5 -> (74 x 2) + 5 = 148 + 5 = 153.'
+  },
+  {
+    sub: 'TIU Figural — Penalaran Matriks 3x3 (Kisi-Kisi 2026)',
+    q: 'Pada matriks simbol 3x3: Baris 1 berisi (1 lingkaran, 2 lingkaran, 3 lingkaran). Baris 2 berisi (2 segitiga, 3 segitiga, 4 segitiga). Baris 3 berisi (3 persegi, 4 persegi, ?). Elemen yang tepat mengisi tanda tanya adalah...',
+    opts: ['4 persegi', '5 persegi', '5 lingkaran', '6 persegi'],
+    ans: 1,
+    exp: 'Setiap baris mempertahankan jenis bangun yang sama dengan jumlah bertambah +1 dari kolom kiri ke kanan (3, 4, 5 persegi).'
+  }
+];
+
+// TAB 5: TKP 2026 Lengkap
+const tkpQuestions = [
+  {
+    sub: 'TKP — Adaptasi Teknologi Informasi & Komunikasi (Kisi-Kisi 2026)',
+    q: 'Instansi Anda mengganti sistem pengarsipan manual menjadi aplikasi cloud terpadu. Seorang rekan senior tampak kewalahan dan berencana tetap menyimpan berkas secara manual saja. Tindakan Anda adalah...',
+    opts: [
+      { text: 'Membuatkan panduan ringkas langkah demi langkah dan mendampinginya saat mengunggah berkas pertama kali', score: 5 },
+      { text: 'Melaporkannya ke atasan agar segera diberi teguran disiplin', score: 2 },
+      { text: 'Mengambil alih seluruh pekerjaan pengarsipannya seterusnya agar cepat selesai', score: 3 },
+      { text: 'Membiarkannya bekerja dengan cara lama karena itu tanggung jawab masing-masing', score: 1 }
+    ],
+    exp: 'Skor 5: Mendampingi rekan kerja beradaptasi dengan teknologi baru menunjukkan kolaborasi sekaligus penguasaan TIK yang membangun kapasitas tim.'
+  },
+  {
+    sub: 'TKP — Pelayanan Publik',
+    q: 'Menjelang jam istirahat loket pelayanan, seorang warga lansia datang dari desa jauh dengan dokumen yang kurang satu lembar fotokopi KTP. Sikap Anda adalah...',
+    opts: [
+      { text: 'Menjelaskan kekurangan berkas dengan ramah, membantu mencetakkan/mengarahkan fasilitas terdekat yang cepat, dan tetap memproses layanannya segera', score: 5 },
+      { text: 'Meminta warga tersebut kembali besok pagi karena jam istirahat segera dimulai', score: 1 },
+      { text: 'Menerima berkas apa adanya tanpa fotokopi KTP meskipun melanggar syarat administrasi', score: 2 },
+      { text: 'Menyuruhnya mencari tempat fotokopi sendiri di luar kantor tanpa penjelasan rinci', score: 3 }
+    ],
+    exp: 'Skor 5: Pelayanan publik prima memadukan kepatuhan terhadap prosedur administrasi dengan empati dan solusi praktis bagi kelompok rentan/lansia.'
+  },
+  {
+    sub: 'TKP — Jejaring Kerja & Profesionalisme',
+    q: 'Anda ditunjuk menjadi ketua panitia kegiatan lintas bidang, namun dua anggota dari bidang lain sering terlambat mengumpulkan bahan laporan. Sikap Anda adalah...',
+    opts: [
+      { text: 'Menghubungi keduanya secara personal untuk mengecek kendala teknis, menyepakati tenggat antara yang jelas, dan membagi format template agar lebih cepat diisi', score: 5 },
+      { text: 'Mengerjakan sendiri bagian mereka tanpa memberi tahu mereka', score: 3 },
+      { text: 'Menyindir keterlambatan mereka di grup besar agar merasa malu', score: 1 },
+      { text: 'Menunda laporan kegiatan tanpa batas waktu hingga mereka menyerahkan sendiri', score: 2 }
+    ],
+    exp: 'Skor 5: Komunikasi kolaboratif, pemetaan kendala, dan penyediaan instrumen kerja yang memudahkan mencerminkan kepemimpinan jejaring kerja yang efektif.'
+  },
+  {
+    sub: 'TKP — Anti-Radikalisme',
+    q: 'Seorang rekan kerja baru sering menyebarkan narasi bahwa aturan negara tidak perlu dipatuhi jika dianggap bertentangan dengan pandangan kelompoknya. Respons Anda adalah...',
+    opts: [
+      { text: 'Mengajak berdialog secara objektif tentang komitmen sumpah ASN terhadap Pancasila dan UUD 1945 serta melaporkan indikasi pelanggaran disiplin sesuai jalur resmi jika berlanjut', score: 5 },
+      { text: 'Ikut menyebarkan pemikirannya karena menghargai kebebasan berpendapat tanpa batas', score: 1 },
+      { text: 'Menghindarinya tanpa pernah mengingatkan sama sekali', score: 3 },
+      { text: 'Berdebat keras di depan umum hingga memicu keributan kantor', score: 2 }
+    ],
+    exp: 'Skor 5: ASN wajib setia dan taat pada Pancasila, UUD 1945, dan pemerintah yang sah, serta menjaga lingkungan kerja tetap kondusif dan taat hukum.'
+  }
+];
+
+// TAB 6: SKB Profesi
+const skbBank = {
+  guru: [
+    {
+      sub: 'SKB Guru — Asesmen & Pembelajaran Berdiferensiasi',
+      q: 'Asesmen yang dilakukan guru di awal pembelajaran untuk memetakan kesiapan belajar, minat, dan kebutuhan peserta didik sebelum merancang diferensiasi pembelajaran disebut...',
+      opts: ['Asesmen sumatif akhir semester', 'Asesmen diagnostik / awal pembelajaran', 'Asesmen standar nasional', 'Evaluasi program sekolah'],
+      ans: 1,
+      exp: 'Asesmen awal (diagnostik) bertujuan memetakan kemampuan awal dan kebutuhan belajar murid sebagai dasar pembelajaran berdiferensiasi.'
+    },
+    {
+      sub: 'SKB Guru — Pedagogik & Umpan Balik',
+      q: 'Bentuk umpan balik formatif yang paling efektif mendorong metakognisi peserta didik adalah...',
+      opts: ['Hanya menuliskan nilai angka di pojok lembar kerja', 'Menjelaskan bagian yang sudah tepat, letak kekeliruan spesifik, dan langkah perbaikan konkret', 'Membandingkan nilai murid dengan peringkat terendah di kelas', 'Memberikan cap "Sudah Dinilai" tanpa catatan'],
+      ans: 1,
+      exp: 'Umpan balik deskriptif membantu murid memahami posisi capaian belajarnya dan cara memperbaikinya secara mandiri.'
+    }
+  ],
+  teknis: [
+    {
+      sub: 'SKB Teknis — Tata Kelola Administrasi',
+      q: 'Prinsip utama dalam penyusunan Standar Operasional Prosedur (SOP) pelayanan publik adalah...',
+      opts: ['Rumit agar hanya dipahami pejabat struktural', 'Jelas, terukur, efisien, dan mudah dipahami pelaksana maupun pengguna layanan', 'Berubah setiap minggu tanpa dokumentasi', 'Mengutamakan prosedur berlapis tanpa batas waktu'],
+      ans: 1,
+      exp: 'SOP pelayanan publik harus memberikan kepastian alur, waktu, dan standar mutu secara jelas dan terukur.'
+    }
+  ],
+  nakes: [
+    {
+      sub: 'SKB Kesehatan — Keselamatan Pasien',
+      q: 'Langkah pertama yang wajib dilakukan tenaga kesehatan sebelum memberikan tindakan atau obat kepada pasien sesuai sasaran keselamatan pasien adalah...',
+      opts: ['Melakukan identifikasi pasien menggunakan minimal dua identitas (nama lengkap dan tanggal lahir/nomor rekam medis)', 'Langsung memberikan tindakan agar antrean cepat berkurang', 'Menanyakan nomor antrean loket pendaftaran', 'Menunggu keluarga pasien keluar ruangan'],
+      ans: 0,
+      exp: 'Identifikasi pasien dengan minimal dua identitas sah mencegah kesalahan prosedur maupun kesalahan pemberian obat.'
+    }
+  ]
+};
+
+function renderQuizList(list, containerId, isTkp = false) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = list.map((item, qIdx) => {
+    const optsHtml = item.opts.map((opt, oIdx) => {
+      if (isTkp) {
+        return `<button class="opt-btn" onclick="answerTkp(this, ${qIdx}, ${oIdx}, ${opt.score})">${String.fromCharCode(65+oIdx)}. ${opt.text}</button>`;
+      } else {
+        return `<button class="opt-btn" onclick="answerMcq(this, ${qIdx}, ${oIdx}, ${item.ans})">${String.fromCharCode(65+oIdx)}. ${opt}</button>`;
+      }
+    }).join('');
+    return `
+      <div class="quiz-box" id="${containerId}_q${qIdx}">
+        <div class="quiz-meta">${item.sub}</div>
+        <div class="quiz-q">${qIdx + 1}. ${item.q}</div>
+        ${optsHtml}
+        <div class="explanation" id="${containerId}_exp${qIdx}"><strong>Pembahasan:</strong> ${item.exp}</div>
+      </div>`;
+  }).join('');
+}
+
+function answerMcq(btn, qIdx, oIdx, correctIdx) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.opt-btn').forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctIdx) b.classList.add('selected-good');
+    else if (i === oIdx) b.classList.add('selected-bad');
+  });
+  if (oIdx === correctIdx) addScore(5);
+  parent.querySelector('.explanation').style.display = 'block';
+}
+
+function answerTkp(btn, qIdx, oIdx, score) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+  btn.classList.add(score === 5 ? 'selected-good' : 'selected-bad');
+  addScore(score);
+  const expEl = parent.querySelector('.explanation');
+  expEl.innerHTML = `<strong>Skor Pilihan Anda: ${score} / 5</strong><br>${expEl.innerHTML}`;
+  expEl.style.display = 'block';
+}
+
+function renderSkb() {
+  const cat = document.getElementById('skbCategory').value;
+  renderQuizList(skbBank[cat], 'skbQuizList', false);
+}
+
+// Generator Soal SKB via Gemini API
+const savedApiKey = localStorage.getItem('cpns_pro_gemini_key') || '';
+if (savedApiKey) document.getElementById('geminiApiKey').value = savedApiKey;
+
+async function generateAiSkb() {
+  const topic = document.getElementById('aiSkbTopic').value.trim();
+  const apiKey = document.getElementById('geminiApiKey').value.trim();
+  const resBox = document.getElementById('aiSkbResult');
+
+  if (!topic) {
+    resBox.innerHTML = '<div class="alert alert-warn">Masukkan nama jabatan atau kisi-kisi SKB terlebih dahulu.</div>';
+    return;
+  }
+  if (!apiKey) {
+    resBox.innerHTML = '<div class="alert alert-warn">Masukkan Gemini API Key gratis Anda (dari aistudio.google.com) untuk membuat soal SKB kustom.</div>';
+    return;
+  }
+  localStorage.setItem('cpns_pro_gemini_key', apiKey);
+  resBox.innerHTML = '<div class="alert alert-info">Sedang menyusun 3 soal SKB HOTS beserta pembahasan...</div>';
+
+  const prompt = `Buatkan 3 soal pilihan ganda HOTS seleksi SKB CPNS 2026 dalam Bahasa Indonesia untuk jabatan/kisi-kisi: "${topic}".
+  Balas HANYA dalam format JSON array valid tanpa markdown:
+  [{"sub":"SKB - ${topic}","q":"pertanyaan","opts":["opsi A","opsi B","opsi C","opsi D"],"ans":0,"exp":"pembahasan singkat"}]`;
+
+  try {
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+    });
+    const data = await resp.json();
+    let raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+    raw = raw.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(raw);
+    renderQuizList(parsed, 'aiSkbResult', false);
+  } catch (err) {
+    resBox.innerHTML = '<div class="alert alert-warn">Gagal memuat soal AI. Pastikan API Key valid dan koneksi internet aktif.</div>';
+  }
+}
+
+// TAB 7: Timer & Wawancara
+let timerSec = 600;
+let timerInterval = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+function startTimer() {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    if (timerSec > 0) {
+      timerSec--;
+      updateTimerDisplay();
+      if (timerSec === 120) alert('Peringatan: Sisa waktu 2 menit! Segera masuk ke bagian kesimpulan/penutup.');
+    } else {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      alert('Waktu simulasi selesai!');
+    }
+  }, 1000);
+}
+function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+function resetTimer() {
+  pauseTimer();
+  timerSec = parseInt(document.getElementById('durasiTimer').value, 10);
+  updateTimerDisplay();
+}
+document.getElementById('durasiTimer').addEventListener('change', resetTimer);
+
+const wawancaraData = [
+  {
+    q: '1. Apa motivasi utama Anda mendaftar menjadi ASN, dan bagaimana Anda menyikapi penempatan di daerah terpencil?',
+    ans: 'Struktur Jawaban: Tekankan pengabdian pada pelayanan publik, kesiapan ditempatkan di seluruh wilayah NKRI sesuai kebutuhan instansi, serta contoh pengalaman adaptasi di lingkungan baru.'
+  },
+  {
+    q: '2. Bagaimana sikap Anda jika diminta pimpinan mempercepat pengesahan dokumen yang syarat kelengkapannya belum terpenuhi?',
+    ans: 'Struktur Jawaban: Tunjukkan nilai Akuntabel & Integritas—menolak secara santun dengan menjelaskan risiko regulasi, sekaligus memberi solusi percepatan pendampingan kelengkapan syarat secara sah.'
+  },
+  {
+    q: '3. Ceritakan pengalaman saat Anda harus berkolaborasi dengan rekan yang memiliki perbedaan cara kerja yang tajam.',
+    ans: 'Struktur Jawaban: Gunakan metode STAR (Situasi, Tugas, Aksi, Hasil)—fokus pada komunikasi terbuka, penyamaan tujuan layanan, dan hasil kerja tim yang tercapai tepat waktu.'
+  }
+];
+function renderWawancara() {
+  document.getElementById('wawancaraList').innerHTML = wawancaraData.map((w, i) => `
+    <div class="quiz-box" style="cursor:pointer;" onclick="document.getElementById('w_ans_${i}').style.display='block'">
+      <div class="quiz-q" style="margin-bottom:4px;">${w.q}</div>
+      <div style="font-size:0.78rem;color:var(--primary);font-weight:600;">Klik untuk lihat panduan jawaban &darr;</div>
+      <div class="explanation" id="w_ans_${i}">${w.ans}</div>
+    </div>
+  `).join('');
+}
+
+// Init
+renderChecklist();
+renderTwkCards();
+renderQuizList(twkQuestions, 'twkQuizList', false);
+renderQuizList(tiuQuestions, 'tiuQuizList', false);
+renderQuizList(tkpQuestions, 'tkpQuizList', true);
+renderSkb();
+renderWawancara();
+</script>
+</body>
+</html>

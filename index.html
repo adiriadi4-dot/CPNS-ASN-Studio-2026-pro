@@ -58,7 +58,7 @@
   }
   .btn {
     background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px;
-    font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
   }
   .btn:hover { background: var(--primary-light); }
   .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
@@ -101,14 +101,14 @@
   <div class="header-inner">
     <div class="brand">
       <h1>CPNS / ASN Studio 2026 <span class="badge-pro">PRO EDITION</span></h1>
-      <p>Paket Lengkap Tanpa Batas: Berkas Anti-TMS, Kalkulator Integrasi, TWK-TIU-TKP 2026, SKB &amp; Microteaching</p>
+      <p>Berkas Anti-TMS (Word .DOC Standar Dinas), Kalkulator Integrasi, TWK-TIU-TKP 2026 &amp; SKB AI</p>
     </div>
     <div class="score-pill">Skor Latihan Sesi Ini: <span id="liveScore">0</span> Poin</div>
   </div>
 </header>
 
 <nav class="nav-tabs">
-  <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS</button>
+  <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS (.DOC)</button>
   <button class="tab-btn" onclick="switchTab('tab-kalkulator', this)">2. Kalkulator Peluang &amp; Skor</button>
   <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK</button>
   <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU</button>
@@ -129,7 +129,7 @@
         <input type="file" id="imgInput" accept="image/jpeg,image/png">
         <label>Target Ukuran Maksimal (KB):</label>
         <select id="targetKb">
-          <option value="200">Maksimal 200 KB (Pasfoto / KTP)</option>
+          <option value="200">Maksimal 200 KB (Pasfoto Latar Merah / KTP)</option>
           <option value="500">Maksimal 500 KB (Scan Dokumen)</option>
           <option value="800">Maksimal 800 KB (Ijazah / Transkrip)</option>
         </select>
@@ -138,19 +138,44 @@
       </div>
 
       <div class="card">
-        <h2>Generator Surat Lamaran &amp; Pernyataan Resmi (Tanpa Watermark)</h2>
-        <p class="sub">Isi biodata di bawah untuk menghasilkan surat siap cetak dalam format dokumen Word (.DOC) atau teks.</p>
+        <h2>Generator Surat Resmi CPNS 2026 (Word .DOC Presisi)</h2>
+        <p class="sub">Tata letak A4 resmi (Times New Roman 12pt, margin standar dinas, titik dua sejajar, blok e-Meterai presisi, 100% tanpa watermark).</p>
+        <label>Jenis Dokumen Word:</label>
+        <select id="jenisDokumen">
+          <option value="lamaran">Surat Lamaran CPNS 2026 (.DOC)</option>
+          <option value="pernyataan">Surat Pernyataan 5 Poin CPNS (.DOC)</option>
+        </select>
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label>Kota &amp; Tanggal Surat:</label>
+            <input type="text" id="kotaTanggal" placeholder="Contoh: Mataram, 20 Agustus 2026">
+          </div>
+          <div>
+            <label>NIK (16 Digit):</label>
+            <input type="text" id="nikPelamar" placeholder="Contoh: 5203011405980001">
+          </div>
+        </div>
         <label>Nama Lengkap &amp; Gelar:</label>
         <input type="text" id="namaPelamar" placeholder="Contoh: Ahmad Fauzi, S.Pd.">
-        <label>NIK / Tempat, Tanggal Lahir:</label>
-        <input type="text" id="ttlPelamar" placeholder="Contoh: Mataram, 14 Mei 1998">
-        <label>Instansi Tujuan:</label>
-        <input type="text" id="instansiTujuan" placeholder="Contoh: Kementerian Pendidikan Dasar dan Menengah">
-        <label>Jabatan yang Dilamar:</label>
-        <input type="text" id="jabatanDilamar" placeholder="Contoh: Ahli Pertama - Guru Seni Budaya">
+        <div class="grid-2" style="gap:8px;">
+          <div>
+            <label>Tempat, Tanggal Lahir:</label>
+            <input type="text" id="ttlPelamar" placeholder="Contoh: Mataram, 14 Mei 1998">
+          </div>
+          <div>
+            <label>Jenis Kelamin / Agama:</label>
+            <input type="text" id="jkAgama" placeholder="Contoh: Laki-laki / Islam">
+          </div>
+        </div>
         <label>Kualifikasi Pendidikan:</label>
         <input type="text" id="pendidikanPelamar" placeholder="Contoh: S-1 Pendidikan Seni Rupa">
-        <button class="btn" onclick="generateSuratDoc()">Unduh Surat Lamaran (.DOC)</button>
+        <label>Jabatan yang Dilamar:</label>
+        <input type="text" id="jabatanDilamar" placeholder="Contoh: Ahli Pertama - Guru Seni Budaya">
+        <label>Instansi Tujuan &amp; Unit Penempatan:</label>
+        <input type="text" id="instansiTujuan" placeholder="Contoh: Kementerian Pendidikan Dasar dan Menengah">
+        <label>Alamat Domisili Lengkap &amp; Nomor HP:</label>
+        <input type="text" id="alamatPelamar" placeholder="Contoh: Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)">
+        <button class="btn" onclick="generateSuratDoc()">Unduh File Word (.DOC) Standar Resmi</button>
         <div id="suratStatus"></div>
       </div>
     </div>
@@ -274,7 +299,7 @@
           <input type="text" id="aiSkbTopic" placeholder="Contoh: Ahli Pertama Pranata Komputer - Basis Data & Keamanan Jaringan">
         </div>
         <div>
-          <label>Gemini API Key (Opsional, tersimpan lokal di browser Anda):</label>
+          <label>Gemini API Key (Tersimpan lokal di browser Anda):</label>
           <input type="password" id="geminiApiKey" placeholder="Tempel AIzaSy... di sini">
         </div>
       </div>
@@ -376,40 +401,211 @@ function compressImage() {
   reader.readAsDataURL(file);
 }
 
-// TAB 1: Generator Surat .DOC Tanpa Watermark
+// TAB 1: Generator File Word (.DOC) Standar Tata Naskah Dinas (Presisi di MS Word)
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function generateSuratDoc() {
-  const nama = document.getElementById('namaPelamar').value || 'Ahmad Fauzi, S.Pd.';
-  const ttl = document.getElementById('ttlPelamar').value || 'Mataram, 14 Mei 1998';
-  const instansi = document.getElementById('instansiTujuan').value || 'Kementerian Pendidikan Dasar dan Menengah';
-  const jabatan = document.getElementById('jabatanDilamar').value || 'Ahli Pertama - Guru';
-  const pendidikan = document.getElementById('pendidikanPelamar').value || 'S-1 Pendidikan';
+  const jenis = document.getElementById('jenisDokumen').value;
+  const kotaTanggal = escapeHtml(document.getElementById('kotaTanggal').value.trim() || 'Mataram, 20 Agustus 2026');
+  const nik = escapeHtml(document.getElementById('nikPelamar').value.trim() || '5203011405980001');
+  const nama = escapeHtml(document.getElementById('namaPelamar').value.trim() || 'Ahmad Fauzi, S.Pd.');
+  const ttl = escapeHtml(document.getElementById('ttlPelamar').value.trim() || 'Mataram, 14 Mei 1998');
+  const jkAgama = escapeHtml(document.getElementById('jkAgama').value.trim() || 'Laki-laki / Islam');
+  const pendidikan = escapeHtml(document.getElementById('pendidikanPelamar').value.trim() || 'S-1 Pendidikan Seni Rupa');
+  const jabatan = escapeHtml(document.getElementById('jabatanDilamar').value.trim() || 'Ahli Pertama - Guru Seni Budaya');
+  const instansi = escapeHtml(document.getElementById('instansiTujuan').value.trim() || 'Kementerian Pendidikan Dasar dan Menengah');
+  const alamat = escapeHtml(document.getElementById('alamatPelamar').value.trim() || 'Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)');
 
-  const htmlDoc = `
-  <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
-  <head><meta charset='utf-8'><title>Surat Lamaran CPNS</title></head>
-  <body style="font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;margin:2cm;">
-    <p>Perihal : Lamaran Seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026</p>
-    <p>Yth. Pimpinan ${instansi}<br>di Tempat</p>
-    <p>Dengan hormat,<br>Saya yang bertanda tangan di bawah ini:</p>
-    <table style="border-collapse:collapse;margin-left:15px;">
-      <tr><td style="width:190px;">Nama</td><td>: ${nama}</td></tr>
-      <tr><td>Tempat, Tanggal Lahir</td><td>: ${ttl}</td></tr>
-      <tr><td>Kualifikasi Pendidikan</td><td>: ${pendidikan}</td></tr>
-      <tr><td>Jabatan yang Dilamar</td><td>: ${jabatan}</td></tr>
-    </table>
-    <p>Dengan ini mengajukan permohonan untuk mengikuti seleksi Calon Pegawai Negeri Sipil di lingkungan ${instansi}. Sebagai bahan pertimbangan, bersama ini saya lampirkan dokumen persyaratan yang telah diunggah sesuai ketentuan pendaftaran.</p>
-    <p>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.</p>
-    <div style="margin-left:320px;margin-top:30px;">
-      <p>Hormat saya,<br><br><i>(e-Meterai &amp; Tanda Tangan)</i><br><br><strong>${nama}</strong></p>
-    </div>
-  </body></html>`;
+  const bioRows = `
+    <tr>
+      <td style="width:165pt;vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Nama</td>
+      <td style="width:12pt;vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${nama}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Nomor Induk Kependudukan</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${nik}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Tempat, Tanggal Lahir</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${ttl}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Jenis Kelamin / Agama</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${jkAgama}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Kualifikasi Pendidikan</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${pendidikan}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Jabatan yang Dilamar</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${jabatan}</td>
+    </tr>
+    <tr>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Alamat Domisili &amp; No. HP</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+      <td style="vertical-align:top;padding:1.5pt 0;font-family:'Times New Roman',serif;font-size:12pt;">${alamat}</td>
+    </tr>`;
 
-  const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+  const signatureBlock = `
+    <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;margin-top:16pt;">
+      <tr>
+        <td style="width:54%;"></td>
+        <td style="width:46%;vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;line-height:1.3;">
+          ${kotaTanggal}<br>
+          ${jenis === 'lamaran' ? 'Hormat saya,' : 'Yang membuat pernyataan,'}<br><br>
+          <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse;border:0.75pt dashed #666666;width:85pt;height:48pt;">
+            <tr>
+              <td style="text-align:center;vertical-align:middle;font-family:'Times New Roman',serif;font-size:8.5pt;color:#444444;">
+                e-Meterai<br>Rp10.000
+              </td>
+            </tr>
+          </table>
+          <br>
+          <strong><u>${nama}</u></strong>
+        </td>
+      </tr>
+    </table>`;
+
+  let bodyHtml = '';
+  let fileName = '';
+
+  if (jenis === 'lamaran') {
+    fileName = 'Surat_Lamaran_CPNS_2026_Resmi.doc';
+    bodyHtml = `
+      <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin-bottom:14pt;">
+        <tr>
+          <td style="width:58%;vertical-align:top;">
+            <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+              <tr>
+                <td style="width:56pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">Perihal</td>
+                <td style="width:10pt;vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+                <td style="vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">Permohonan Lamaran Seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026</td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">Lampiran</td>
+                <td style="vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">:</td>
+                <td style="vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;">1 (satu) berkas</td>
+              </tr>
+            </table>
+          </td>
+          <td style="width:42%;vertical-align:top;font-family:'Times New Roman',serif;font-size:12pt;padding-left:14pt;">
+            Kepada Yth.<br>
+            Pimpinan ${instansi}<br>
+            di &ndash;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tempat
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin:0 0 8pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Dengan hormat,</p>
+      <p style="margin:0 0 8pt 0;text-align:justify;font-family:'Times New Roman',serif;font-size:12pt;text-indent:28pt;">
+        Sehubungan dengan pengumuman seleksi pengadaan Calon Pegawai Negeri Sipil (CPNS) Tahun 2026 pada ${instansi}, saya yang bertanda tangan di bawah ini:
+      </p>
+
+      <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:4pt 0 10pt 18pt;">
+        ${bioRows}
+      </table>
+
+      <p style="margin:0 0 8pt 0;text-align:justify;font-family:'Times New Roman',serif;font-size:12pt;text-indent:28pt;">
+        Dengan ini mengajukan permohonan untuk dapat mengikuti seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026 di lingkungan ${instansi}. Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan dokumen persyaratan administrasi yang telah diunggah pada portal pendaftaran resmi sesuai ketentuan yang berlaku.
+      </p>
+      <p style="margin:0 0 8pt 0;text-align:justify;font-family:'Times New Roman',serif;font-size:12pt;text-indent:28pt;">
+        Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.
+      </p>
+      ${signatureBlock}`;
+  } else {
+    fileName = 'Surat_Pernyataan_5_Poin_CPNS_2026_Resmi.doc';
+    bodyHtml = `
+      <p style="margin:0 0 14pt 0;text-align:center;font-family:'Times New Roman',serif;font-size:13pt;font-weight:bold;text-decoration:underline;">
+        SURAT PERNYATAAN
+      </p>
+      <p style="margin:0 0 8pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Yang bertanda tangan di bawah ini:</p>
+
+      <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:4pt 0 10pt 18pt;">
+        ${bioRows}
+      </table>
+
+      <p style="margin:0 0 6pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Dengan ini menyatakan dengan sesungguhnya, bahwa saya:</p>
+      <table border="0" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:0 0 10pt 12pt;">
+        <tr>
+          <td style="width:20pt;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">1.</td>
+          <td style="text-align:justify;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Tidak pernah dipidana dengan pidana penjara berdasarkan putusan pengadilan yang sudah mempunyai kekuatan hukum tetap karena melakukan tindak pidana dengan pidana penjara 2 (dua) tahun atau lebih;</td>
+        </tr>
+        <tr>
+          <td style="vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">2.</td>
+          <td style="text-align:justify;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Tidak pernah diberhentikan dengan hormat tidak atas permintaan sendiri atau tidak dengan hormat sebagai Calon PNS, PNS, PPPK, prajurit Tentara Nasional Indonesia, anggota Kepolisian Negara Republik Indonesia, atau diberhentikan tidak dengan hormat sebagai pegawai swasta;</td>
+        </tr>
+        <tr>
+          <td style="vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">3.</td>
+          <td style="text-align:justify;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Tidak berkedudukan sebagai calon PNS, PNS, prajurit Tentara Nasional Indonesia, atau anggota Kepolisian Negara Republik Indonesia;</td>
+        </tr>
+        <tr>
+          <td style="vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">4.</td>
+          <td style="text-align:justify;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Tidak menjadi anggota atau pengurus partai politik atau terlibat politik praktis;</td>
+        </tr>
+        <tr>
+          <td style="vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">5.</td>
+          <td style="text-align:justify;vertical-align:top;padding:2pt 0;font-family:'Times New Roman',serif;font-size:12pt;">Bersedia ditempatkan di seluruh wilayah Negara Kesatuan Republik Indonesia atau negara lain yang ditentukan oleh Instansi Pemerintah.</td>
+        </tr>
+      </table>
+
+      <p style="margin:0 0 8pt 0;text-align:justify;font-family:'Times New Roman',serif;font-size:12pt;text-indent:28pt;">
+        Demikian pernyataan ini saya buat dengan sesungguhnya, dan saya bersedia dituntut di pengadilan serta bersedia menerima segala tindakan yang diambil oleh Instansi Pemerintah, apabila di kemudian hari terbukti pernyataan saya ini tidak benar.
+      </p>
+      ${signatureBlock}`;
+  }
+
+  const wordDoc = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>${fileName}</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page WordSection1 {
+    size: 21.0cm 29.7cm;
+    margin: 2.0cm 2.0cm 2.0cm 2.5cm;
+    mso-header-margin: 1.0cm;
+    mso-footer-margin: 1.0cm;
+    mso-paper-source: 0;
+  }
+  div.WordSection1 { page: WordSection1; }
+  p { margin-top: 0pt; margin-bottom: 6pt; line-height: 1.3; mso-line-height-rule: at-least; }
+  td { line-height: 1.25; }
+</style>
+</head>
+<body lang="ID" style="tab-interval:36pt;">
+  <div class="WordSection1">
+    ${bodyHtml}
+  </div>
+</body>
+</html>`;
+
+  const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'Surat_Lamaran_CPNS_2026.doc';
+  a.download = fileName;
   a.click();
-  document.getElementById('suratStatus').innerHTML = '<div class="alert alert-success">Surat lamaran resmi (.DOC) berhasil diunduh tanpa watermark!</div>';
+  document.getElementById('suratStatus').innerHTML = `<div class="alert alert-success">File Word <strong>${fileName}</strong> berhasil diunduh dalam tata letak A4 resmi (Print Layout, Times New Roman 12pt, 100% bersih tanpa watermark)!</div>`;
 }
 
 // TAB 1: Checklist
@@ -577,12 +773,7 @@ const tiuQuestions = [
   {
     sub: 'TIU Numerik — Perbandingan Kuantitatif 3 Data (Kisi-Kisi 2026)',
     q: 'Diketahui x adalah harga 1 buku setelah diskon 20% dari harga awal Rp50.000, y = Rp42.000, dan z = rata-rata dari x dan y. Urutan nilai dari yang terkecil ke terbesar adalah...',
-    opts: [
-      'x < z < y',
-      'y < z < x',
-      'z < x < y',
-      'x < y < z'
-    ],
+    opts: ['x < z < y', 'y < z < x', 'z < x < y', 'x < y < z'],
     ans: 0,
     exp: 'x = 80% x Rp50.000 = Rp40.000. y = Rp42.000. z = (40.000 + 42.000)/2 = Rp41.000. Maka x (40.000) < z (41.000) < y (42.000).'
   },

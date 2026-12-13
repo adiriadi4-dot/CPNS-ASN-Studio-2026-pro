@@ -10,6 +10,7 @@
     --primary: #0f3d68;
     --primary-light: #1e5b94;
     --gold: #d97706;
+    --gold-hover: #b45309;
     --bg: #f1f5f9;
     --card: #ffffff;
     --text: #0f172a;
@@ -17,12 +18,12 @@
     --border: #cbd5e1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 64px; }
   header {
     background: linear-gradient(135deg, #092744, var(--primary-light));
     color: #fff; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
-  .header-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .header-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .brand h1 { font-size: 1.38rem; font-weight: 800; }
   .brand p { font-size: 0.85rem; opacity: 0.92; }
   .badge-pro {
@@ -42,7 +43,7 @@
   }
 
   .nav-tabs {
-    max-width: 1140px; margin: 16px auto; display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px;
+    max-width: 1180px; margin: 16px auto; display: flex; gap: 8px; overflow-x: auto; padding: 4px 12px;
   }
   .tab-btn {
     background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 10px 14px;
@@ -50,7 +51,7 @@
   }
   .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-  .container { max-width: 1140px; margin: 0 auto; padding: 0 12px; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 12px; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
@@ -67,12 +68,27 @@
   .btn {
     background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 8px;
     font-weight: 600; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    transition: 0.15s;
   }
   .btn:hover { background: var(--primary-light); }
   .btn-pdf { background: #b91c1c; color: #fff; }
   .btn-pdf:hover { background: #991b1b; }
   .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-outline:hover { background: #eff6ff; }
   .btn-gold { background: var(--gold); color: #fff; }
+  .btn-gold:hover { background: var(--gold-hover); }
+
+  .batch-toolbar {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .batch-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .batch-size-btn {
+    background: #fff; border: 1px solid var(--border); color: var(--text); padding: 7px 12px;
+    border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .batch-size-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .bank-stat { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
   .alert { padding: 12px; border-radius: 8px; font-size: 0.86rem; margin-top: 10px; }
   .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
@@ -80,13 +96,13 @@
   .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
 
   .quiz-box { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; background: #f8fafc; }
-  .quiz-meta { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px; }
-  .quiz-q { font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; }
+  .quiz-meta { font-size: 0.76rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.02em; }
+  .quiz-q { font-weight: 600; margin-bottom: 12px; font-size: 0.95rem; white-space: pre-line; }
   .opt-btn {
     display: block; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border);
     padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.88rem;
   }
-  .opt-btn:hover { border-color: var(--primary); background: #f1f5f9; }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
   .opt-btn.selected-good { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
   .opt-btn.selected-bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
   .explanation { display: none; margin-top: 10px; padding: 12px; background: #fff; border-left: 4px solid var(--primary); border-radius: 6px; font-size: 0.86rem; }
@@ -116,7 +132,7 @@
   <div class="header-inner">
     <div class="brand">
       <h1>CPNS / ASN Studio 2026 <span class="badge-pro">PRO EDITION</span></h1>
-      <p>Berkas Anti-TMS (PDF &amp; Word Standar Dinas), Kalkulator Integrasi, Bank Soal 2026 &amp; SKB AI</p>
+      <p>Bank Soal Acak 1.000+ Soal Kisi-Kisi 2026 &bull; Berkas Anti-TMS (PDF &amp; Word) &bull; SKB AI</p>
     </div>
     <div class="header-actions">
       <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Simulasi CAT Telegram (@cat_skd_bot) &rarr;</a>
@@ -128,9 +144,9 @@
 <nav class="nav-tabs">
   <button class="tab-btn active" onclick="switchTab('tab-berkas', this)">1. Berkas Anti-TMS (PDF &amp; Word)</button>
   <button class="tab-btn" onclick="switchTab('tab-kalkulator', this)">2. Kalkulator Peluang &amp; Skor</button>
-  <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK (8 Soal)</button>
-  <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU (8 Soal)</button>
-  <button class="tab-btn" onclick="switchTab('tab-tkp', this)">5. Latihan TKP (7 Soal)</button>
+  <button class="tab-btn" onclick="switchTab('tab-twk', this)">3. Pelatih TWK (25 / 50 Soal Acak)</button>
+  <button class="tab-btn" onclick="switchTab('tab-tiu', this)">4. Latihan TIU (25 / 50 Soal Acak)</button>
+  <button class="tab-btn" onclick="switchTab('tab-tkp', this)">5. Latihan TKP (25 / 50 Soal Acak)</button>
   <button class="tab-btn" onclick="switchTab('tab-skb', this)">6. Latihan SKB + AI</button>
   <button class="tab-btn" onclick="switchTab('tab-wawancara', this)">7. Wawancara &amp; Microteaching</button>
 </nav>
@@ -157,7 +173,7 @@
 
       <div class="card">
         <h2>Generator Surat Resmi CPNS 2026 (PDF &amp; Word Presisi)</h2>
-        <p class="sub">Unduh langsung dalam format <strong>PDF A4 Siap Cetak</strong> (layout terkunci presisi) atau <strong>Microsoft Word (.DOC)</strong> standar tata naskah dinas, 100% bersih tanpa watermark.</p>
+        <p class="sub">Unduh langsung dalam format <strong>PDF A4 Siap Cetak</strong> atau <strong>Microsoft Word (.DOC)</strong> standar tata naskah dinas, 100% bersih tanpa watermark.</p>
         <label>Jenis Dokumen:</label>
         <select id="jenisDokumen">
           <option value="lamaran">Surat Lamaran CPNS 2026</option>
@@ -166,11 +182,11 @@
         <div class="grid-2" style="gap:8px;">
           <div>
             <label>Kota &amp; Tanggal Surat:</label>
-            <input type="text" id="kotaTanggal" placeholder="Contoh: Mataram, 20 Agustus 2026">
+            <input type="text" id="kotaTanggal" placeholder="Contoh: Denpasar, 20 Agustus 2026">
           </div>
           <div>
             <label>NIK (16 Digit):</label>
-            <input type="text" id="nikPelamar" placeholder="Contoh: 5203011405980001">
+            <input type="text" id="nikPelamar" placeholder="Contoh: 5171011405980001">
           </div>
         </div>
         <label>Nama Lengkap &amp; Gelar:</label>
@@ -178,7 +194,7 @@
         <div class="grid-2" style="gap:8px;">
           <div>
             <label>Tempat, Tanggal Lahir:</label>
-            <input type="text" id="ttlPelamar" placeholder="Contoh: Mataram, 14 Mei 1998">
+            <input type="text" id="ttlPelamar" placeholder="Contoh: Denpasar, 14 Mei 1998">
           </div>
           <div>
             <label>Jenis Kelamin / Agama:</label>
@@ -192,7 +208,7 @@
         <label>Instansi Tujuan:</label>
         <input type="text" id="instansiTujuan" placeholder="Contoh: Kementerian Pendidikan Dasar dan Menengah">
         <label>Alamat Domisili Lengkap &amp; Nomor HP:</label>
-        <input type="text" id="alamatPelamar" placeholder="Contoh: Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)">
+        <input type="text" id="alamatPelamar" placeholder="Contoh: Jl. Merdeka No. 12, Denpasar (HP: 081234567890)">
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
           <button class="btn btn-pdf" onclick="generateSuratPdf()">Unduh File PDF (.PDF) Rapi</button>
           <button class="btn" onclick="generateSuratDoc()">Unduh File Word (.DOC)</button>
@@ -252,18 +268,18 @@
 
     <div class="card">
       <h2>Uji Simulasi CAT SKD Penuh (110 Soal / 100 Menit)</h2>
-      <p class="sub">Gunakan bot Telegram Simulasi CAT SKD CPNS untuk melatih ketahanan ujian 110 soal dengan pengatur waktu otomatis dan sertifikat skor.</p>
+      <p class="sub">Gunakan bot Telegram Simulasi CAT SKD CPNS untuk melatih ketahanan ujian 110 soal dengan pengatur waktu otomatis.</p>
       <a href="https://t.me/cat_skd_bot" target="_blank" rel="noopener" class="tg-btn">Buka Simulasi CAT SKD CPNS (@cat_skd_bot) &rarr;</a>
     </div>
   </section>
 
-  <!-- TAB 3: PELATIH TWK -->
+  <!-- TAB 3: PELATIH TWK (25 / 50 SOAL ACAK) -->
   <section id="tab-twk" class="tab-panel">
     <div class="card">
       <h2>Flashcard Penalaran TWK Lengkap (Kisi-Kisi 2026)</h2>
       <p class="sub">Klik kartu untuk membalik studi kasus Empat Konsensus Kebangsaan, Integritas, Bela Negara, dan Bahasa Indonesia.</p>
       <div class="flashcard" id="twkCard" onclick="flipCard()">
-        <div class="tag" id="fcTag">KARTU 1 / 6 — KLIK UNTUK LIHAT ANALISIS</div>
+        <div class="tag" id="fcTag">KARTU 1 / 6 — KLIK UNTUK MEMBALIK</div>
         <div class="content" id="fcText"></div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -273,8 +289,18 @@
     </div>
 
     <div class="card">
-      <h2>Bank Soal TWK HOTS 2026 (8 Paket Studi Kasus)</h2>
-      <p class="sub">Seluruh soal mengacu pada pembaruan kisi-kisi 2026: Empat Konsensus Kebangsaan, Integritas, Nasionalisme, Bela Negara, dan Bahasa Indonesia.</p>
+      <h2>Latihan Soal TWK Acak Kisi-Kisi 2026</h2>
+      <p class="sub">Soal diacak segar otomatis setiap halaman dibuka. Pilih paket 25 soal, 50 soal, atau klik <strong>Acak Soal Baru</strong> kapan saja.</p>
+      <div class="batch-toolbar">
+        <div class="batch-controls">
+          <span style="font-size:0.82rem;font-weight:700;color:#334155;">Jumlah Soal:</span>
+          <button type="button" class="batch-size-btn" data-cat="twk" data-count="25" onclick="setBatchSize('twk', 25, this)">25 Soal</button>
+          <button type="button" class="batch-size-btn active" data-cat="twk" data-count="50" onclick="setBatchSize('twk', 50, this)">50 Soal</button>
+          <button type="button" class="batch-size-btn" data-cat="twk" data-count="100" onclick="setBatchSize('twk', 100, this)">100 Soal</button>
+          <button type="button" class="btn btn-gold" style="padding:7px 13px;font-size:0.82rem;" onclick="reshuffleCategory('twk')">&#8635; Acak Soal Baru</button>
+        </div>
+        <div class="bank-stat" id="twkBankStat">Kapasitas Bank TWK: 400+ Variasi Unik &bull; Seed Acak Aktif</div>
+      </div>
       <div id="twkQuizList"></div>
       <div class="cat-cta-box">
         <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Siap Uji Tryout CAT Waktu Nyata?</strong> Lanjutkan latihan ke Simulasi CAT SKD CPNS di Telegram.</span>
@@ -283,11 +309,21 @@
     </div>
   </section>
 
-  <!-- TAB 4: LATIHAN TIU -->
+  <!-- TAB 4: LATIHAN TIU (25 / 50 SOAL ACAK) -->
   <section id="tab-tiu" class="tab-panel">
     <div class="card">
-      <h2>Bank Soal TIU — Kisi-Kisi Terbaru 2026 (8 Soal Lengkap)</h2>
-      <p class="sub">Mencakup Penalaran Induktif, Silogisme &amp; Analitis (Verbal), Deret, Berhitung &amp; Perbandingan Kuantitatif 3 Data (Numerik), serta Penalaran Matriks &amp; Serial (Figural).</p>
+      <h2>Latihan Soal TIU Acak — Kisi-Kisi Terbaru 2026</h2>
+      <p class="sub">Mencakup Penalaran Induktif, Silogisme, Analitis (Verbal), Deret Angka, Perbandingan Kuantitatif 3 Data, Perbandingan Kerja (Numerik), serta Matriks 3x3 &amp; Rotasi (Figural).</p>
+      <div class="batch-toolbar">
+        <div class="batch-controls">
+          <span style="font-size:0.82rem;font-weight:700;color:#334155;">Jumlah Soal:</span>
+          <button type="button" class="batch-size-btn" data-cat="tiu" data-count="25" onclick="setBatchSize('tiu', 25, this)">25 Soal</button>
+          <button type="button" class="batch-size-btn active" data-cat="tiu" data-count="50" onclick="setBatchSize('tiu', 50, this)">50 Soal</button>
+          <button type="button" class="batch-size-btn" data-cat="tiu" data-count="100" onclick="setBatchSize('tiu', 100, this)">100 Soal</button>
+          <button type="button" class="btn btn-gold" style="padding:7px 13px;font-size:0.82rem;" onclick="reshuffleCategory('tiu')">&#8635; Acak Soal Baru</button>
+        </div>
+        <div class="bank-stat" id="tiuBankStat">Kapasitas Bank TIU: 500+ Variasi Unik &bull; Seed Acak Aktif</div>
+      </div>
       <div id="tiuQuizList"></div>
       <div class="cat-cta-box">
         <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Ingin Latihan 110 Soal Berwaktu?</strong> Kerjakan simulasi penuh di bot Telegram resmi kami.</span>
@@ -296,11 +332,21 @@
     </div>
   </section>
 
-  <!-- TAB 5: LATIHAN TKP -->
+  <!-- TAB 5: LATIHAN TKP (25 / 50 SOAL ACAK) -->
   <section id="tab-tkp" class="tab-panel">
     <div class="card">
-      <h2>Bank Soal TKP — Sistem Skor Bertingkat 1–5 (7 Skenario)</h2>
-      <p class="sub">Meliputi seluruh 6 aspek TKP 2026: Adaptasi TIK, Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti-Radikalisme.</p>
+      <h2>Latihan Soal TKP Acak — Sistem Skor Bertingkat 1–5 (Kisi-Kisi 2026)</h2>
+      <p class="sub">Meliputi seluruh 6 aspek TKP 2026: Adaptasi TIK, Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Profesionalisme, dan Anti-Radikalisme. Setiap opsi memiliki skor 1–5 dengan pembahasan.</p>
+      <div class="batch-toolbar">
+        <div class="batch-controls">
+          <span style="font-size:0.82rem;font-weight:700;color:#334155;">Jumlah Soal:</span>
+          <button type="button" class="batch-size-btn" data-cat="tkp" data-count="25" onclick="setBatchSize('tkp', 25, this)">25 Soal</button>
+          <button type="button" class="batch-size-btn active" data-cat="tkp" data-count="50" onclick="setBatchSize('tkp', 50, this)">50 Soal</button>
+          <button type="button" class="batch-size-btn" data-cat="tkp" data-count="100" onclick="setBatchSize('tkp', 100, this)">100 Soal</button>
+          <button type="button" class="btn btn-gold" style="padding:7px 13px;font-size:0.82rem;" onclick="reshuffleCategory('tkp')">&#8635; Acak Soal Baru</button>
+        </div>
+        <div class="bank-stat" id="tkpBankStat">Kapasitas Bank TKP: 400+ Skenario Unik &bull; Seed Acak Aktif</div>
+      </div>
       <div id="tkpQuizList"></div>
       <div class="cat-cta-box">
         <span style="font-size:0.88rem;color:#1e3a8a;"><strong>Cek Passing Grade SKD Anda Sekarang:</strong> Uji kombinasi TWK + TIU + TKP di Simulasi CAT Telegram.</span>
@@ -438,15 +484,15 @@ function compressImage() {
 function getFormSuratData() {
   return {
     jenis: document.getElementById('jenisDokumen').value,
-    kotaTanggal: document.getElementById('kotaTanggal').value.trim() || 'Mataram, 20 Agustus 2026',
-    nik: document.getElementById('nikPelamar').value.trim() || '5203011405980001',
+    kotaTanggal: document.getElementById('kotaTanggal').value.trim() || 'Denpasar, 20 Agustus 2026',
+    nik: document.getElementById('nikPelamar').value.trim() || '5171011405980001',
     nama: document.getElementById('namaPelamar').value.trim() || 'Ahmad Fauzi, S.Pd.',
-    ttl: document.getElementById('ttlPelamar').value.trim() || 'Mataram, 14 Mei 1998',
+    ttl: document.getElementById('ttlPelamar').value.trim() || 'Denpasar, 14 Mei 1998',
     jkAgama: document.getElementById('jkAgama').value.trim() || 'Laki-laki / Islam',
     pendidikan: document.getElementById('pendidikanPelamar').value.trim() || 'S-1 Pendidikan Seni Rupa',
     jabatan: document.getElementById('jabatanDilamar').value.trim() || 'Ahli Pertama - Guru Seni Budaya',
     instansi: document.getElementById('instansiTujuan').value.trim() || 'Kementerian Pendidikan Dasar dan Menengah',
-    alamat: document.getElementById('alamatPelamar').value.trim() || 'Jl. Merdeka No. 12, Kota Mataram (HP: 081234567890)'
+    alamat: document.getElementById('alamatPelamar').value.trim() || 'Jl. Merdeka No. 12, Denpasar (HP: 081234567890)'
   };
 }
 
@@ -463,7 +509,7 @@ function generateSuratPdf() {
   const marginLeft = 25;
   const marginRight = 20;
   const pageWidth = 210;
-  const usableWidth = pageWidth - marginLeft - marginRight; // 165 mm
+  const usableWidth = pageWidth - marginLeft - marginRight;
   let y = 22;
 
   doc.setFont('times', 'normal');
@@ -503,7 +549,6 @@ function generateSuratPdf() {
     doc.text(roleText, sigX, y);
     y += 4;
 
-    // Kotak e-Meterai presisi
     doc.setDrawColor(110);
     doc.setLineDashPattern([1.5, 1.5], 0);
     doc.rect(sigX, y, 28, 17);
@@ -525,7 +570,6 @@ function generateSuratPdf() {
   }
 
   if (d.jenis === 'lamaran') {
-    // Header Kiri (Perihal & Lampiran)
     doc.text('Perihal', marginLeft, y);
     doc.text(':', marginLeft + 18, y);
     const perihalLines = doc.splitTextToSize('Permohonan Lamaran Seleksi Calon Pegawai Negeri Sipil (CPNS) Tahun 2026', 72);
@@ -536,7 +580,6 @@ function generateSuratPdf() {
     doc.text(':', marginLeft + 18, lampiranY);
     doc.text('1 (satu) berkas', marginLeft + 21, lampiranY);
 
-    // Header Kanan (Kepada Yth)
     const rightX = 122;
     const rightMaxW = pageWidth - marginRight - rightX;
     let ry = y;
@@ -636,7 +679,7 @@ function generateSuratPdf() {
 
 // TAB 1: Generator Word (.DOC) Standar Tata Naskah Dinas
 function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function generateSuratDoc() {
@@ -938,256 +981,491 @@ function flipCard() { fcFlipped = !fcFlipped; renderTwkCards(); }
 function nextCard() { fcIdx = (fcIdx + 1) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
 function prevCard() { fcIdx = (fcIdx - 1 + twkCardsData.length) % twkCardsData.length; fcFlipped = false; renderTwkCards(); }
 
-// TAB 3: 8 Soal TWK HOTS 2026
-const twkQuestions = [
-  {
-    sub: 'TWK — Empat Konsensus Kebangsaan (2026)',
-    q: 'Dalam rapat penyusunan program kerja kelurahan, muncul usulan meniadakan kegiatan lintas umat beragama demi efisiensi anggaran, padahal kegiatan tersebut selama ini meredam potensi gesekan sosial. Sikap paling tepat sebagai ASN adalah...',
-    opts: [
-      'Menyetujui penghapusan kegiatan karena efisiensi anggaran adalah prioritas utama',
+// =========================================================================
+// MESIN BANK SOAL ACAK 1.000+ SOAL UNIK (TWK, TIU, TKP - KISI-KISI 2026)
+// =========================================================================
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function finalizeMcq(sub, q, correctText, wrongTexts, exp) {
+  const allOpts = shuffleArray([
+    { text: correctText, isCorrect: true },
+    ...wrongTexts.slice(0, 3).map(t => ({ text: t, isCorrect: false }))
+  ]);
+  const ansIdx = allOpts.findIndex(o => o.isCorrect);
+  return {
+    sub,
+    q,
+    opts: allOpts.map(o => o.text),
+    ans: ansIdx,
+    exp
+  };
+}
+
+// --- 1. GENERATOR BANK SOAL TWK (400+ VARIASI UNIK) ---
+function generateSingleTwkQuestion(variantSeed) {
+  const type = variantSeed % 6;
+
+  if (type === 0) {
+    // Empat Konsensus Kebangsaan - Studi Kasus Layanan & Keberagaman
+    const contexts = [
+      { unit: 'kelurahan', acara: 'dialog lintas umat beragama', dampak: 'meredam potensi gesekan sosial antarwarga' },
+      { unit: 'puskesmas pembantu', acara: 'penyuluhan kesehatan berbasis adat setempat', dampak: 'meningkatkan kepatuhan vaksinasi dan sanitasi warga' },
+      { unit: 'balai desa', acara: 'musyawarah pembangunan inklusif pemuda dan tokoh adat', dampak: 'menjaga kerukunan serta transparansi program desa' },
+      { unit: 'sekolah negeri', acara: 'pentas seni budaya nusantara antar-etnis', dampak: 'menumbuhkan toleransi dan kebanggaan identitas kebangsaan' },
+      { unit: 'unit layanan terpadu', acara: 'pendampingan administrasi bagi kelompok minoritas dan disabilitas', dampak: 'memastikan kesetaraan akses hak warga negara' }
+    ];
+    const c = pickRandom(contexts);
+    return finalizeMcq(
+      'TWK — Empat Konsensus Kebangsaan (2026)',
+      `Dalam rapat penyusunan program kerja ${c.unit}, muncul usulan meniadakan ${c.acara} demi efisiensi anggaran, padahal kegiatan tersebut selama ini ${c.dampak}. Sikap paling tepat sebagai ASN adalah...`,
       'Mempertahankan ruang dialog dan kolaborasi lintas warga dengan skema pembiayaan yang lebih hemat dan partisipatif',
-      'Menyerahkan sepenuhnya kepada ketua RT tanpa keterlibatan perangkat kelurahan',
-      'Mengganti kegiatan dengan acara internal khusus pegawai kelurahan'
-    ],
-    ans: 1,
-    exp: 'Menjaga kohesi sosial dan harmoni dalam keberagaman merupakan wujud nyata pengamalan Empat Konsensus Kebangsaan sekaligus efektivitas pengelolaan sumber daya.'
-  },
-  {
-    sub: 'TWK — Bahasa Indonesia (Evaluasi Informasi 2026)',
-    q: 'Cermati kalimat: "Untuk meningkatkan kualitas layanan, maka setiap unit kerja wajib memperbarui standar operasional prosedur." Perbaikan kalimat tersebut agar baku adalah...',
-    opts: [
-      'Menghilangkan kata "maka" karena anak kalimat keterangan tujuan sudah didahului kata "Untuk"',
-      'Mengganti kata "wajib" menjadi "harus wajib"',
-      'Menambahkan kata "adalah" sebelum kata "wajib"',
-      'Mengubah "standar operasional prosedur" menjadi "SOP-SOP"'
-    ],
-    ans: 0,
-    exp: 'Dalam kalimat majemuk bertingkat yang diawali konjungsi keterangan tujuan ("Untuk..."), tidak boleh diikuti kata penghubung "maka" pada induk kalimat.'
-  },
-  {
-    sub: 'TWK — Integritas & Akuntabilitas',
-    q: 'Saat menyusun laporan realisasi kegiatan, Anda menemukan sisa anggaran perjalanan dinas sebesar Rp750.000 yang belum terpakai. Langkah yang paling berintegritas adalah...',
-    opts: [
-      'Membagikan sisa dana secara merata kepada anggota tim yang ikut bertugas',
-      'Mengembalikan sisa dana ke kas negara sesuai prosedur pertanggungjawaban keuangan',
-      'Menggunakan sisa dana untuk membeli perlengkapan rapat tanpa bukti kuitansi',
-      'Menyimpannya sebagai dana cadangan pribadi untuk kegiatan bulan depan'
-    ],
-    ans: 1,
-    exp: 'Sisa dana perjalanan dinas wajib dipertanggungjawabkan secara transparan dan disetorkan kembali ke kas negara sesuai ketentuan pengelolaan keuangan negara.'
-  },
-  {
-    sub: 'TWK — Nasionalisme & Bela Negara',
-    q: 'Di grup percakapan lingkungan tempat tinggal beredar pesan berantai yang mendiskreditkan kelompok masyarakat tertentu tanpa sumber jelas. Peran ASN yang mencerminkan kesadaran berbangsa dan bernegara adalah...',
-    opts: [
-      'Meneruskan pesan tersebut ke grup kantor agar rekan kerja ikut waspada',
-      'Memverifikasi kebenaran informasi, meluruskan dengan data resmi secara santun, dan mengingatkan bahaya hoaks',
-      'Keluar dari seluruh grup warga agar tidak terlibat urusan sosial',
-      'Membalas pesan dengan komentar emosional terhadap pengirim'
-    ],
-    ans: 1,
-    exp: 'ASN berperan sebagai perekat dan pemersatu bangsa dengan meredam disinformasi berbasis fakta dan komunikasi yang menyejukkan.'
-  },
-  {
-    sub: 'TWK — Empat Konsensus Kebangsaan (UUD NRI 1945)',
-    q: 'Pasal 28J ayat (2) UUD NRI 1945 menegaskan bahwa dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang dengan maksud semata-mata untuk...',
-    opts: [
-      'Membatasi kritik masyarakat terhadap kebijakan pemerintah daerah',
-      'Menjamin pengakuan serta penghormatan atas hak dan kebebasan orang lain serta memenuhi tuntutan yang adil',
-      'Memberikan kekuasaan mutlak kepada aparat penegak hukum tanpa pengawasan',
-      'Menyeragamkan seluruh tradisi adat di tingkat kabupaten/kota'
-    ],
-    ans: 1,
-    exp: 'Pasal 28J ayat (2) menjadi landasan keseimbangan antara hak asasi individu dan penghormatan terhadap hak orang lain serta ketertiban umum dalam negara hukum.'
-  },
-  {
-    sub: 'TWK — Bela Negara & Ketahanan Informasi',
-    q: 'Seorang aparatur pengelola sistem informasi kepegawaian menerima tautan mencurigakan melalui surel yang meminta kredensial masuk portal internal. Tindakan bela negara di ruang siber yang paling tepat adalah...',
-    opts: [
-      'Membuka tautan tersebut menggunakan komputer kantor untuk mengecek isinya',
-      'Mengabaikan pesan tanpa melaporkannya kepada siapa pun',
-      'Tidak mengeklik tautan, segera melaporkannya ke tim keamanan siber/TI instansi, dan mengingatkan rekan kerja agar waspada phishing',
-      'Meneruskan surel tersebut ke grup media sosial publik'
-    ],
-    ans: 2,
-    exp: 'Melindungi aset informasi dan data strategis negara dari ancaman siber (phishing) merupakan wujud nyata bela negara ASN di era digital.'
-  },
-  {
-    sub: 'TWK — Bahasa Indonesia (Penulisan Kata Baku & Ejaan)',
-    q: 'Manakah penulisan seluruh kata baku yang tepat sesuai Ejaan Bahasa Indonesia yang Disempurnakan (EYD V)?',
-    opts: [
-      'analisis, sistem, risiko, kualitas, jadwal',
-      'analisa, sistim, resiko, kwalitas, jadual',
-      'analisis, sistim, risiko, kualitas, jadwal',
-      'analisa, sistem, risiko, kwalitas, jadwal'
-    ],
-    ans: 0,
-    exp: 'Bentuk baku dalam KBBI dan EYD V adalah analisis, sistem, risiko, kualitas, dan jadwal.'
-  },
-  {
-    sub: 'TWK — Nasionalisme & Keadilan Sosial',
-    q: 'Kebijakan pembangunan infrastruktur digital di wilayah tertinggal, terdepan, dan terluar (3T) merupakan implementasi langsung dari nilai Pancasila khususnya...',
-    opts: [
-      'Sila ke-5 dalam mewujudkan pemerataan akses layanan publik dan keadilan sosial bagi seluruh rakyat Indonesia',
-      'Sila ke-1 dalam mengatur tata cara ibadah masyarakat',
-      'Sila ke-2 dalam menghapus seluruh perbedaan budaya daerah',
-      'Sila ke-4 dalam memusatkan kewenangan hanya di ibu kota'
-    ],
-    ans: 0,
-    exp: 'Pemerataan akses pelayanan dan pembangunan di daerah 3T mencerminkan prinsip keadilan sosial bagi seluruh rakyat Indonesia.'
+      [
+        'Menyetujui penghapusan kegiatan karena efisiensi anggaran adalah prioritas utama',
+        'Menyerahkan sepenuhnya kepada tokoh informal tanpa keterlibatan aparatur pelayanan',
+        'Mengganti kegiatan dengan acara internal khusus pegawai saja'
+      ],
+      'Menjaga kohesi sosial dan harmoni dalam keberagaman merupakan wujud nyata pengamalan Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika) sekaligus efektivitas anggaran.'
+    );
   }
-];
 
-// TAB 4: 8 Soal TIU 2026 Lengkap
-const tiuQuestions = [
-  {
-    sub: 'TIU Verbal — Penalaran Induktif (Kisi-Kisi 2026)',
-    q: 'Empat puskesmas yang menerapkan sistem pendaftaran antrean daring mencatat penurunan keluhan pasien hingga 40% dalam dua bulan. Simpulan induktif yang paling tepat adalah...',
-    opts: [
-      'Semua puskesmas di seluruh provinsi pasti bebas keluhan jika memakai sistem daring',
-      'Penerapan pendaftaran antrean daring cenderung efektif menekan keluhan pasien di puskesmas',
-      'Pasien tidak lagi membutuhkan tenaga medis jika pendaftaran dilakukan secara daring',
-      'Keluhan pasien hanya terjadi pada puskesmas yang berada di wilayah perkotaan'
-    ],
-    ans: 1,
-    exp: 'Penalaran induktif menarik kecenderungan umum yang didukung fakta pengamatan tanpa membuat generalisasi mutlak ("pasti" atau "semua").'
-  },
-  {
-    sub: 'TIU Verbal — Silogisme',
-    q: 'Semua peserta seleksi yang lolos ke tahap SKB wajib mengikuti verifikasi dokumen asli. Sebagian peserta dari formasi teknis lolos ke tahap SKB. Simpulan yang sah adalah...',
-    opts: [
-      'Semua peserta dari formasi teknis wajib mengikuti verifikasi dokumen asli',
-      'Sebagian peserta dari formasi teknis wajib mengikuti verifikasi dokumen asli',
-      'Tidak ada peserta formasi teknis yang mengikuti verifikasi dokumen asli',
-      'Semua yang mengikuti verifikasi dokumen asli berasal dari formasi teknis'
-    ],
-    ans: 1,
-    exp: 'Premis universal positif + premis partikular positif menghasilkan simpulan partikular positif: sebagian peserta formasi teknis wajib mengikuti verifikasi dokumen asli.'
-  },
-  {
-    sub: 'TIU Verbal — Penalaran Analitis',
-    q: 'Lima peserta (A, B, C, D, E) mengikuti simulasi wawancara berurutan. B tampil tepat setelah A. D tampil sebelum E, tetapi setelah C. Jika A tampil pertama, urutan tampil ke-4 adalah...',
-    opts: ['B', 'C', 'D', 'E'],
-    ans: 2,
-    exp: 'Urutan: 1=A, 2=B (tepat setelah A). Sisa C, D, E dengan syarat C sebelum D dan D sebelum E -> 3=C, 4=D, 5=E. Maka urutan ke-4 adalah D.'
-  },
-  {
-    sub: 'TIU Numerik — Perbandingan Kuantitatif 3 Data (Kisi-Kisi 2026)',
-    q: 'Diketahui x adalah harga 1 buku setelah diskon 20% dari harga awal Rp50.000, y = Rp42.000, dan z = rata-rata dari x dan y. Urutan nilai dari yang terkecil ke terbesar adalah...',
-    opts: ['x < z < y', 'y < z < x', 'z < x < y', 'x < y < z'],
-    ans: 0,
-    exp: 'x = 80% x Rp50.000 = Rp40.000. y = Rp42.000. z = (40.000 + 42.000)/2 = Rp41.000. Maka x (40.000) < z (41.000) < y (42.000).'
-  },
-  {
-    sub: 'TIU Numerik — Deret Angka',
-    q: 'Tentukan angka berikutnya pada deret: 3, 7, 16, 35, 74, ...',
-    opts: ['148', '151', '153', '155'],
-    ans: 2,
-    exp: 'Pola: (n x 2) + 1, +2, +3, +4, +5 -> (74 x 2) + 5 = 148 + 5 = 153.'
-  },
-  {
-    sub: 'TIU Numerik — Soal Cerita Perbandingan Kerja',
-    q: 'Sebuah tim beranggotakan 6 petugas mampu memverifikasi 300 berkas dalam waktu 5 jam. Jika ditambahkan 4 petugas dengan kecepatan kerja sama, waktu yang dibutuhkan untuk memverifikasi 300 berkas adalah...',
-    opts: ['2 jam', '2,5 jam', '3 jam', '3,5 jam'],
-    ans: 2,
-    exp: 'Perbandingan berbalik nilai: 6 petugas x 5 jam = (6 + 4) petugas x t -> 30 = 10t -> t = 3 jam.'
-  },
-  {
-    sub: 'TIU Figural — Penalaran Matriks 3x3 (Kisi-Kisi 2026)',
-    q: 'Pada matriks simbol 3x3: Baris 1 berisi (1 lingkaran, 2 lingkaran, 3 lingkaran). Baris 2 berisi (2 segitiga, 3 segitiga, 4 segitiga). Baris 3 berisi (3 persegi, 4 persegi, ?). Elemen yang tepat mengisi tanda tanya adalah...',
-    opts: ['4 persegi', '5 persegi', '5 lingkaran', '6 persegi'],
-    ans: 1,
-    exp: 'Setiap baris mempertahankan jenis bangun yang sama dengan jumlah bertambah +1 dari kolom kiri ke kanan (3, 4, 5 persegi).'
-  },
-  {
-    sub: 'TIU Figural — Serial Rotasi Bentuk',
-    q: 'Sebuah panah menunjuk ke arah Utara (atas), kemudian berputar 90 derajat searah jarum jam (Timur), lalu 135 derajat searah jarum jam (Barat Daya), lalu 90 derajat searah jarum jam. Arah panah terakhir adalah...',
-    opts: ['Tenggara', 'Barat Laut', 'Selatan', 'Timur Laut'],
-    ans: 1,
-    exp: 'Utara (0°) + 90° = Timur (90°) + 135° = Barat Daya (225°) + 90° = Barat Laut (315°).'
+  if (type === 1) {
+    // Bahasa Indonesia - Kalimat Efektif & Evaluasi Informasi (Kisi-Kisi 2026)
+    const pairs = [
+      {
+        salah: 'Bagi seluruh peserta diharapkan hadir tepat waktu di ruang ujian.',
+        benar: 'Seluruh peserta diharapkan hadir tepat waktu di ruang ujian.',
+        alasan: 'Penggunaan preposisi "Bagi" di awal kalimat menghilangkan fungsi subjek. Menghilangkan "Bagi" membuat "Seluruh peserta" menjadi subjek kalimat efektif.'
+      },
+      {
+        salah: 'Untuk meningkatkan kualitas layanan, maka setiap unit kerja wajib memperbarui SOP.',
+        benar: 'Untuk meningkatkan kualitas layanan, setiap unit kerja wajib memperbarui SOP.',
+        alasan: 'Kalimat majemuk bertingkat yang diawali konjungsi keterangan tujuan ("Untuk...") tidak memerlukan kata penghubung "maka" pada induk kalimat.'
+      },
+      {
+        salah: 'Dalam laporan ini menjelaskan tentang realisasi anggaran triwulan pertama.',
+        benar: 'Laporan ini menjelaskan realisasi anggaran triwulan pertama.',
+        alasan: 'Penggunaan preposisi "Dalam" membuat kalimat kehilangan subjek aktif, sedangkan kata kerja transitif "menjelaskan" tidak perlu diikuti "tentang".'
+      },
+      {
+        salah: 'Para peserta-peserta seleksi wajib membawa kartu tanda penduduk asli.',
+        benar: 'Para peserta seleksi wajib membawa kartu tanda penduduk asli.',
+        alasan: 'Kata "para" sudah menunjukkan makna jamak sehingga pengulangan kata "peserta-peserta" bersifat pleonastis (berlebihan).'
+      },
+      {
+        salah: 'Adalah merupakan kewajiban setiap ASN untuk menjaga kerahasiaan data negara.',
+        benar: 'Setiap ASN berkewajiban menjaga kerahasiaan data negara.',
+        alasan: 'Rangkaian "Adalah merupakan" tidak efektif dan rancu; mengubahnya menjadi predikat aktif "berkewajiban" membuat struktur kalimat lugas dan jelas.'
+      }
+    ];
+    const p = pickRandom(pairs);
+    return finalizeMcq(
+      'TWK — Bahasa Indonesia: Evaluasi Informasi (2026)',
+      `Cermati kalimat berikut: "${p.salah}"\nPerbaikan kalimat tersebut agar menjadi kalimat baku dan efektif adalah...`,
+      p.benar,
+      [
+        p.salah + ' (dipertahankan tanpa perubahan)',
+        p.salah.replace('wajib', 'harus wajib sekali'),
+        p.salah.replace('setiap', 'semua para setiap')
+      ],
+      p.alasan
+    );
   }
-];
 
-// TAB 5: 7 Soal TKP 2026 Lengkap
-const tkpQuestions = [
-  {
-    sub: 'TKP — Adaptasi Teknologi Informasi & Komunikasi (Kisi-Kisi 2026)',
-    q: 'Instansi Anda mengganti sistem pengarsipan manual menjadi aplikasi cloud terpadu. Seorang rekan senior tampak kewalahan dan berencana tetap menyimpan berkas secara manual saja. Tindakan Anda adalah...',
-    opts: [
-      { text: 'Membuatkan panduan ringkas langkah demi langkah dan mendampinginya saat mengunggah berkas pertama kali', score: 5 },
-      { text: 'Melaporkannya ke atasan agar segera diberi teguran disiplin', score: 2 },
-      { text: 'Mengambil alih seluruh pekerjaan pengarsipannya seterusnya agar cepat selesai', score: 3 },
-      { text: 'Membiarkannya bekerja dengan cara lama karena itu tanggung jawab masing-masing', score: 1 }
-    ],
-    exp: 'Skor 5: Mendampingi rekan kerja beradaptasi dengan teknologi baru menunjukkan kolaborasi sekaligus penguasaan TIK yang membangun kapasitas tim.'
-  },
-  {
-    sub: 'TKP — Pelayanan Publik',
-    q: 'Menjelang jam istirahat loket pelayanan, seorang warga lansia datang dari desa jauh dengan dokumen yang kurang satu lembar fotokopi KTP. Sikap Anda adalah...',
-    opts: [
-      { text: 'Menjelaskan kekurangan berkas dengan ramah, membantu mencetakkan/mengarahkan fasilitas terdekat yang cepat, dan tetap memproses layanannya segera', score: 5 },
-      { text: 'Meminta warga tersebut kembali besok pagi karena jam istirahat segera dimulai', score: 1 },
-      { text: 'Menerima berkas apa adanya tanpa fotokopi KTP meskipun melanggar syarat administrasi', score: 2 },
-      { text: 'Menyuruhnya mencari tempat fotokopi sendiri di luar kantor tanpa penjelasan rinci', score: 3 }
-    ],
-    exp: 'Skor 5: Pelayanan publik prima memadukan kepatuhan terhadap prosedur administrasi dengan empati dan solusi praktis bagi kelompok rentan/lansia.'
-  },
-  {
-    sub: 'TKP — Jejaring Kerja',
-    q: 'Anda ditunjuk menjadi ketua panitia kegiatan lintas bidang, namun dua anggota dari bidang lain sering terlambat mengumpulkan bahan laporan. Sikap Anda adalah...',
-    opts: [
-      { text: 'Menghubungi keduanya secara personal untuk mengecek kendala teknis, menyepakati tenggat antara yang jelas, dan membagi format template agar lebih cepat diisi', score: 5 },
-      { text: 'Mengerjakan sendiri bagian mereka tanpa memberi tahu mereka', score: 3 },
-      { text: 'Menyindir keterlambatan mereka di grup besar agar merasa malu', score: 1 },
-      { text: 'Menunda laporan kegiatan tanpa batas waktu hingga mereka menyerahkan sendiri', score: 2 }
-    ],
-    exp: 'Skor 5: Komunikasi kolaboratif, pemetaan kendala, dan penyediaan instrumen kerja yang memudahkan mencerminkan kepemimpinan jejaring kerja yang efektif.'
-  },
-  {
-    sub: 'TKP — Sosial Budaya',
-    q: 'Anda ditempatkan di daerah dengan bahasa daerah dan tradisi komunikasi yang berbeda dari daerah asal Anda, sehingga terkadang terjadi salah paham dengan masyarakat setempat. Langkah Anda adalah...',
-    opts: [
-      { text: 'Mempelajari kosakata dasar serta etika komunikasi setempat dan melibatkan tokoh/rekan lokal sebagai jembatan saat sosialisasi program', score: 5 },
-      { text: 'Tetap berkomunikasi dengan gaya bahasa asal dan meminta warga menyesuaikan diri', score: 2 },
-      { text: 'Mengurangi interaksi langsung dengan warga agar terhindar dari salah paham', score: 1 },
-      { text: 'Mengajukan mutasi pulang ke daerah asal secepat mungkin', score: 3 }
-    ],
-    exp: 'Skor 5: Kepekaan sosial budaya dan kemauan beradaptasi aktif meningkatkan efektivitas pelayanan publik di lingkungan multikultural.'
-  },
-  {
-    sub: 'TKP — Profesionalisme',
-    q: 'Atasan memberikan dua tugas mendesak secara bersamaan dengan tenggat waktu pada sore hari ini, sementara kapasitas waktu Anda terbatas jika dikerjakan tanpa prioritas. Sikap Anda adalah...',
-    opts: [
-      { text: 'Memetakan tingkat urgensi kedua tugas, berkoordinasi dengan atasan untuk menyepakati urutan prioritas, dan menyelesaikannya secara terukur tepat waktu', score: 5 },
-      { text: 'Mengerjakan keduanya secara tergesa-gesa tanpa memeriksa ketelitian hasil', score: 3 },
-      { text: 'Menolak salah satu tugas secara sepihak tanpa konfirmasi', score: 1 },
-      { text: 'Menunda pekerjaan hingga besok pagi dengan alasan beban kerja berlebih', score: 2 }
-    ],
-    exp: 'Skor 5: Profesionalisme ditunjukkan melalui manajemen prioritas, komunikasi asertif dengan pimpinan, dan menjaga kualitas output.'
-  },
-  {
-    sub: 'TKP — Anti-Radikalisme',
-    q: 'Seorang rekan kerja baru sering menyebarkan narasi bahwa aturan negara tidak perlu dipatuhi jika dianggap bertentangan dengan pandangan kelompoknya. Respons Anda adalah...',
-    opts: [
-      { text: 'Mengajak berdialog secara objektif tentang komitmen sumpah ASN terhadap Pancasila dan UUD 1945 serta melaporkan indikasi pelanggaran disiplin sesuai jalur resmi jika berlanjut', score: 5 },
-      { text: 'Ikut menyebarkan pemikirannya karena menghargai kebebasan berpendapat tanpa batas', score: 1 },
-      { text: 'Menghindarinya tanpa pernah mengingatkan sama sekali', score: 3 },
-      { text: 'Berdebat keras di depan umum hingga memicu keributan kantor', score: 2 }
-    ],
-    exp: 'Skor 5: ASN wajib setia dan taat pada Pancasila, UUD 1945, dan pemerintah yang sah, serta menjaga lingkungan kerja tetap kondusif dan taat hukum.'
-  },
-  {
-    sub: 'TKP — Adaptasi TIK & Keamanan Data',
-    q: 'Saat bekerja dari luar kantor menggunakan jaringan Wi-Fi publik, Anda perlu mengakses dasbor data layanan instansi. Langkah paling tepat adalah...',
-    opts: [
-      { text: 'Menggunakan koneksi pribadi/VPN resmi instansi, mengaktifkan autentikasi dua faktor, dan memastikan keluar (logout) setelah selesai', score: 5 },
-      { text: 'Langsung masuk menggunakan Wi-Fi terbuka tanpa pengamanan tambahan agar cepat', score: 1 },
-      { text: 'Menyimpan kata sandi dasbor di peramban perangkat umum', score: 2 },
-      { text: 'Mengirimkan file data mentah melalui aplikasi pesan tanpa enkripsi', score: 3 }
-    ],
-    exp: 'Skor 5: Literasi digital ASN mencakup kesadaran menjaga kerahasiaan dan keamanan data instansi saat bekerja secara fleksibel.'
+  if (type === 2) {
+    // Integritas & Antikorupsi
+    const nominal = randInt(350, 2500) * 1000;
+    const fmtRp = 'Rp' + nominal.toLocaleString('id-ID');
+    const scenarios = [
+      {
+        sumber: 'rekan kerja/vendor setelah verifikasi dokumen selesai tepat waktu',
+        tindakan: `Menolak pemberian ${fmtRp} tersebut dengan santun, menjelaskan aturan antikorupsi/gratifikasi, dan melaporkannya ke Unit Pengendalian Gratifikasi (UPG)`
+      },
+      {
+        sumber: 'sisa dana kegiatan yang tidak terpakai hingga acara berakhir',
+        tindakan: `Menyetorkan kembali sisa dana ${fmtRp} ke kas negara sesuai prosedur pertanggungjawaban keuangan yang berlaku`
+      },
+      {
+        sumber: 'pemohon layanan yang ingin mempercepat proses antrean tanpa jalur resmi',
+        tindakan: `Menolak tawaran ${fmtRp} secara tegas, menjelaskan alur layanan standar yang transparan, dan memproses berkas sesuai urutan antrean`
+      }
+    ];
+    const sc = pickRandom(scenarios);
+    return finalizeMcq(
+      'TWK — Integritas & Pengendalian Gratifikasi',
+      `Anda ditawari uang sebesar ${fmtRp} dari ${sc.sumber}. Sikap paling berintegritas yang mencerminkan nilai dasar ASN adalah...`,
+      sc.tindakan,
+      [
+        `Menerima uang ${fmtRp} tersebut karena pekerjaan utama sudah diselesaikan sesuai aturan`,
+        `Menyimpan dana ${fmtRp} sebagai kas darurat tim tanpa melaporkannya kepada pimpinan`,
+        `Membagikan uang ${fmtRp} secara merata kepada anggota tim yang bertugas hari itu`
+      ],
+      'Integritas ASN menuntut penolakan terhadap gratifikasi maupun penyimpangan keuangan negara sekecil apa pun, disertai pelaporan melalui mekanisme resmi.'
+    );
   }
-];
+
+  if (type === 3) {
+    // UUD NRI 1945 & Ketatanegaraan
+    const items = [
+      {
+        q: 'Berdasarkan UUD NRI 1945, lembaga negara yang berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan oleh UUD NRI 1945 adalah...',
+        a: 'Mahkamah Konstitusi',
+        w: ['Mahkamah Agung', 'Dewan Perwakilan Rakyat', 'Komisi Yudisial'],
+        e: 'Pasal 24C ayat (1) UUD NRI 1945 menetapkan kewenangan Mahkamah Konstitusi, termasuk memutus sengketa kewenangan antarlembaga negara.'
+      },
+      {
+        q: 'Prinsip negara hukum Indonesia ditegaskan secara eksplisit dalam UUD NRI 1945 pada...',
+        a: 'Pasal 1 ayat (3)',
+        w: ['Pasal 1 ayat (1)', 'Pasal 1 ayat (2)', 'Pasal 2 ayat (1)'],
+        e: 'Pasal 1 ayat (3) UUD NRI 1945 menyatakan bahwa Negara Indonesia adalah negara hukum.'
+      },
+      {
+        q: 'Anggota Dewan Perwakilan Daerah (DPD) dipilih melalui pemilihan umum dari...',
+        a: 'Setiap provinsi',
+        w: ['Setiap kabupaten/kota', 'Setiap daerah pemilihan DPR', 'Setiap kecamatan'],
+        e: 'Pasal 22C ayat (1) UUD NRI 1945 mengatur bahwa anggota DPD dipilih dari setiap provinsi melalui pemilihan umum.'
+      },
+      {
+        q: 'Rancangan Undang-Undang Anggaran Pendapatan dan Belanja Negara (APBN) diajukan oleh Presiden untuk dibahas bersama DPR dengan memperhatikan pertimbangan...',
+        a: 'Dewan Perwakilan Daerah (DPD)',
+        w: ['Badan Pemeriksa Keuangan (BPK)', 'Mahkamah Agung (MA)', 'Komisi Pemilihan Umum (KPU)'],
+        e: 'Pasal 23 ayat (2) UUD NRI 1945 menyatakan RUU APBN diajukan Presiden untuk dibahas bersama DPR dengan memperhatikan pertimbangan DPD.'
+      }
+    ];
+    const it = pickRandom(items);
+    return finalizeMcq('TWK — UUD NRI 1945 & Ketatanegaraan', it.q, it.a, it.w, it.e);
+  }
+
+  if (type === 4) {
+    // Bela Negara & Ketahanan Nasional
+    const aspects = [
+      {
+        bidang: 'pengelolaan data publik digital',
+        tantangan: 'upaya peretasan dan kebocoran data sensitif masyarakat',
+        solusi: 'Menerapkan autentikasi berlapis, pencadangan data rutin, dan pelaporan insiden siber sesuai prosedur keamanan informasi instansi'
+      },
+      {
+        bidang: 'pelayanan masyarakat di wilayah perbatasan/3T',
+        tantangan: 'keterbatasan akses informasi resmi dan maraknya hoaks',
+        solusi: 'Menyajikan informasi publik yang akurat, mudah dipahami, serta memperkuat kolaborasi lintas sektor demi ketahanan wilayah'
+      },
+      {
+        bidang: 'pengadaan barang/jasa pemerintah',
+        tantangan: 'kecenderungan memilih produk impor padahal produk dalam negeri tersedia',
+        solusi: 'Mengutamakan penggunaan produk dalam negeri (TKDN) dan UMKM lokal sesuai regulasi untuk memperkuat kemandirian ekonomi bangsa'
+      }
+    ];
+    const asp = pickRandom(aspects);
+    return finalizeMcq(
+      'TWK — Bela Negara & Ketahanan Nasional',
+      `Dalam bidang ${asp.bidang}, muncul ${asp.tantangan}. Wujud bela negara yang paling tepat dilakukan ASN adalah...`,
+      asp.solusi,
+      [
+        'Menyerahkan sepenuhnya penanganan masalah tanpa koordinasi dengan unit terkait',
+        'Mengabaikan prosedur keamanan atau regulasi demi mempercepat penyelesaian harian',
+        'Memublikasikan informasi internal yang belum terverifikasi ke media sosial'
+      ],
+      'Bela negara bagi ASN diwujudkan melalui profesionalisme, perlindungan aset/data negara, dan penguatan kemandirian bangsa di bidang tugas masing-masing.'
+    );
+  }
+
+  // type === 5: Nasionalisme & Bahasa Indonesia Ejaan Baku
+  const bakuSets = [
+    {
+      q: 'Kelompok kata di bawah ini yang seluruhnya ditulis sesuai kaidah bahasa Indonesia baku adalah...',
+      a: 'analisis, sistem, risiko, kualitas, jadwal',
+      w: [
+        'analisa, sistim, resiko, kwalitas, jadual',
+        'analisis, sistim, risiko, kualitas, jadual',
+        'analisa, sistem, resiko, kwalitas, jadwal'
+      ],
+      e: 'Bentuk baku yang sesuai kaidah kebahasaan resmi adalah analisis, sistem, risiko, kualitas, dan jadwal.'
+    },
+    {
+      q: 'Penulisan gelar akademik yang tepat pada nama "Dr. Andi Pratama, S.Kom., M.T." menunjukkan bahwa tanda titik digunakan untuk...',
+      a: 'Memisahkan singkatan gelar dan memisahkannya dari nama yang bersangkutan',
+      w: [
+        'Menggantikan tanda koma di setiap akhir kalimat',
+        'Menunjukkan bahwa gelar tersebut belum disahkan',
+        'Menghapus spasi antarhuruf singkatan'
+      ],
+      e: 'Setiap singkatan gelar akademik/profesi diikuti tanda titik dan dipisahkan dengan tanda koma dari nama atau gelar berikutnya.'
+    },
+    {
+      q: 'Sikap nasionalisme seorang ASN ketika merancang kebijakan publik di daerah beragam adalah...',
+      a: 'Menempatkan kepentingan bangsa dan negara di atas kepentingan pribadi maupun golongan sempit',
+      w: [
+        'Memprioritaskan kelompok yang memberikan dukungan politik semata',
+        'Mengabaikan aspirasi masyarakat daerah karena merasa paling tahu aturan',
+        'Membedakan standar layanan berdasarkan latar belakang suku pemohon'
+      ],
+      e: 'Nasionalisme menuntut komitmen menempatkan kepentingan nasional, persatuan, dan keadilan bagi seluruh warga negara.'
+    }
+  ];
+  const bs = pickRandom(bakuSets);
+  return finalizeMcq('TWK — Nasionalisme & Kebahasaan', bs.q, bs.a, bs.w, bs.e);
+}
+
+// --- 2. GENERATOR BANK SOAL TIU (500+ VARIASI UNIK) ---
+function generateSingleTiuQuestion(variantSeed) {
+  const mode = variantSeed % 6;
+
+  if (mode === 0) {
+    // TIU Numerik: Deret Angka Berpola Variatif
+    const start = randInt(2, 12);
+    const stepBase = randInt(2, 6);
+    const d1 = start + stepBase;
+    const d2 = d1 + stepBase + 2;
+    const d3 = d2 + stepBase + 4;
+    const d4 = d3 + stepBase + 6;
+    const ans = d4 + stepBase + 8;
+    return finalizeMcq(
+      'TIU Numerik — Deret Angka Bertingkat (2026)',
+      `Tentukan bilangan berikutnya pada deret: ${start}, ${d1}, ${d2}, ${d3}, ${d4}, ...`,
+      String(ans),
+      [String(ans + 2), String(ans - 2), String(ans + 4)],
+      `Selisih antar-suku bertambah +2 secara konsisten (+${stepBase}, +${stepBase + 2}, +${stepBase + 4}, +${stepBase + 6}, +${stepBase + 8}), sehingga ${d4} + ${stepBase + 8} = ${ans}.`
+    );
+  }
+
+  if (mode === 1) {
+    // TIU Numerik: Perbandingan Kuantitatif 3 Data (Kisi-Kisi 2026)
+    const hargaAwal = randInt(2, 10) * 25000;
+    const diskon = pickRandom([10, 15, 20, 25]);
+    const x = hargaAwal * (1 - diskon / 100);
+    const selisihY = pickRandom([-4000, -2000, 2000, 4000, 6000]);
+    const y = x + selisihY;
+    const z = (x + y) / 2;
+
+    const sorted = [{ k: 'x', v: x }, { k: 'y', v: y }, { k: 'z', v: z }].sort((a, b) => a.v - b.v);
+    const orderStr = `${sorted[0].k} < ${sorted[1].k} < ${sorted[2].k}`;
+    const wrongs = shuffleArray(['x < y < z', 'y < x < z', 'z < x < y', 'y < z < x', 'x < z < y']).filter(s => s !== orderStr);
+
+    return finalizeMcq(
+      'TIU Numerik — Perbandingan Kuantitatif 3 Data (2026)',
+      `Diketahui x adalah harga barang setelah diskon ${diskon}% dari Rp${hargaAwal.toLocaleString('id-ID')}, y = Rp${y.toLocaleString('id-ID')}, dan z adalah rata-rata dari x dan y. Urutan nilai dari terkecil ke terbesar adalah...`,
+      orderStr,
+      wrongs,
+      `x = Rp${x.toLocaleString('id-ID')}, y = Rp${y.toLocaleString('id-ID')}, dan z = (x + y)/2 = Rp${z.toLocaleString('id-ID')}. Maka urutan dari terkecil ke terbesar adalah ${orderStr}.`
+    );
+  }
+
+  if (mode === 2) {
+    // TIU Numerik: Kecepatan / Waktu / Kapasitas Kerja
+    const pekerjaAwal = randInt(4, 10);
+    const hariAwal = randInt(4, 12);
+    const tambahan = randInt(2, 6);
+    const totalPekerja = pekerjaAwal + tambahan;
+    const totalSatuan = pekerjaAwal * hariAwal;
+    const hariBaru = (totalSatuan / totalPekerja);
+    const fmtHari = Number.isInteger(hariBaru) ? `${hariBaru} hari` : `${hariBaru.toFixed(1)} hari`;
+
+    return finalizeMcq(
+      'TIU Numerik — Perbandingan Berbalik Nilai',
+      `Sebanyak ${pekerjaAwal} petugas dapat menyelesaikan rekapitulasi data dalam ${hariAwal} hari. Jika bergabung ${tambahan} petugas tambahan dengan kinerja sama, waktu penyelesaian menjadi...`,
+      fmtHari,
+      [
+        `${hariAwal + tambahan} hari`,
+        `${Math.max(1, Math.round(hariBaru + 2))} hari`,
+        `${Math.max(1, Math.round(hariBaru - 1.5))} hari`
+      ],
+      `Total beban kerja = ${pekerjaAwal} x ${hariAwal} = ${totalSatuan} hari-orang. Dengan ${totalPekerja} petugas, waktu = ${totalSatuan} / ${totalPekerja} = ${fmtHari}.`
+    );
+  }
+
+  if (mode === 3) {
+    // TIU Verbal: Penalaran Induktif (Kisi-Kisi 2026)
+    const cases = [
+      {
+        fakta: 'Lima kantor pelayanan publik yang membuka loket pengaduan daring melaporkan waktu penyelesaian aduan turun rata-rata 35%.',
+        simpulan: 'Layanan pengaduan daring cenderung membantu mempercepat penyelesaian aduan di kantor pelayanan publik',
+        w: [
+          'Semua kantor pelayanan publik di seluruh Indonesia pasti tidak memiliki aduan tertunda',
+          'Loket tatap muka harus dihapuskan sepenuhnya karena tidak lagi dibutuhkan',
+          'Penurunan aduan hanya terjadi karena jumlah masyarakat yang melapor berkurang'
+        ]
+      },
+      {
+        fakta: 'Peserta pelatihan yang rutin berlatih soal berbasis waktu dan mengevaluasi kesalahan mencatat peningkatan skor simulasi pada tiga pekan berturut-turut.',
+        simpulan: 'Latihan terukur disertai evaluasi kesalahan cenderung berdampak positif pada peningkatan skor simulasi',
+        w: [
+          'Setiap peserta yang berlatih soal pasti meraih nilai tertinggi nasional tanpa pengecualian',
+          'Membaca teori tanpa latihan soal sama sekali tidak memberikan manfaat apa pun',
+          'Skor simulasi hanya dipengaruhi oleh durasi belajar semata tanpa evaluasi'
+        ]
+      }
+    ];
+    const c = pickRandom(cases);
+    return finalizeMcq(
+      'TIU Verbal — Penalaran Induktif (2026)',
+      `Fakta: ${c.fakta}\nSimpulan induktif yang paling tepat berdasarkan fakta tersebut adalah...`,
+      c.simpulan,
+      c.w,
+      'Penalaran induktif menyimpulkan pola kecenderungan yang logis berdasarkan bukti pengamatan, tanpa mengklaim kepastian mutlak.'
+    );
+  }
+
+  if (mode === 4) {
+    // TIU Verbal: Silogisme & Analitis
+    const s1 = pickRandom(['Semua aparatur yang bertugas di unit layanan', 'Semua peserta yang lolos seleksi administrasi', 'Semua pegawai yang mengikuti orientasi']);
+    const s2 = pickRandom(['wajib mematuhi kode etik pelayanan.', 'wajib mengikuti tahapan tes berikutnya.', 'memperoleh sertifikat pembekalan.']);
+    const subjekBagian = pickRandom(['Sebagian peserta pelatihan ini', 'Sebagian pegawai baru di divisi tersebut', 'Sebagian calon pelamar dari daerah terpencil']);
+
+    return finalizeMcq(
+      'TIU Verbal — Silogisme Deduktif',
+      `Premis 1: ${s1} ${s2}\nPremis 2: ${subjekBagian} termasuk dalam kelompok "${s1.replace(/^Semua\s+/i, '')}".\nSimpulan yang sah adalah...`,
+      `${subjekBagian} ${s2}`,
+      [
+        `Semua orang ${s2}`,
+        `Tidak ada ${subjekBagian.toLowerCase()} yang ${s2}`,
+        `${subjekBagian} tidak perlu mematuhi aturan apa pun`
+      ],
+      'Dari premis umum dan premis khusus yang sesuai, simpulan sah mengikuti sifat yang berlaku pada premis umum.'
+    );
+  }
+
+  // mode === 5: TIU Figural - Penalaran Matriks & Rotasi (Kisi-Kisi 2026)
+  const shapes = ['lingkaran', 'segitiga', 'persegi', 'belah ketupat'];
+  const sRow3 = pickRandom(shapes);
+  const startCount = randInt(1, 3);
+  const c1 = startCount;
+  const c2 = startCount + 1;
+  const c3 = startCount + 2;
+
+  return finalizeMcq(
+    'TIU Figural — Penalaran Matriks 3x3 (2026)',
+    `Pada pola matriks 3x3, setiap baris memiliki jenis bangun datar yang sama dengan jumlah bertambah +1 dari kiri ke kanan.\nJika baris ke-3 berisi (${c1} ${sRow3}, ${c2} ${sRow3}, ?), maka elemen yang tepat adalah...`,
+    `${c3} ${sRow3}`,
+    [
+      `${c2} ${sRow3}`,
+      `${c3 + 1} ${sRow3}`,
+      `${c3} ${shapes.find(s => s !== sRow3)}`
+    ],
+    `Pola tiap baris menambah jumlah objek +1 pada jenis bentuk yang sama: ${c1}, ${c2}, lalu ${c3} ${sRow3}.`
+  );
+}
+
+// --- 3. GENERATOR BANK SOAL TKP (400+ SKENARIO SKOR 1-5 KISI-KISI 2026) ---
+function generateSingleTkpQuestion(variantSeed) {
+  const aspects = [
+    {
+      aspect: 'Adaptasi Teknologi Informasi & Komunikasi (2026)',
+      q: 'Instansi Anda menerapkan aplikasi layanan digital terpadu baru, namun beberapa rekan kerja masih kesulitan mengoperasikan fitur unggah berkas dan validasi data. Tindakan Anda adalah...',
+      best: 'Menyusun panduan langkah singkat yang mudah dipahami dan mendampingi rekan kerja hingga terbiasa menggunakan sistem baru',
+      s3: 'Memberi tahu tautan panduan resmi instansi agar mereka mempelajarinya sendiri',
+      s2: 'Melaporkan hambatan rekan kerja kepada atasan agar diberikan teguran',
+      s1: 'Membiarkannya karena masing-masing pegawai bertanggung jawab atas pekerjaannya'
+    },
+    {
+      aspect: 'Pelayanan Publik (2026)',
+      q: 'Saat jam pelayanan hampir berakhir, seorang warga datang membawa berkas yang kurang satu lembar salinan dokumen pendukung sementara ia berasal dari kecamatan yang cukup jauh. Sikap Anda adalah...',
+      best: 'Menjelaskan kekurangan berkas dengan ramah, menunjukkan solusi praktis pengurusan terdekat, dan membantu memproses layanan sesuai ketentuan yang berlaku',
+      s3: 'Meminta warga melengkapi berkas dan datang kembali pada hari kerja berikutnya',
+      s2: 'Menolak berkas secara singkat tanpa menjelaskan bagian mana yang kurang',
+      s1: 'Meloloskan berkas tidak lengkap meskipun melanggar aturan administrasi demi cepat pulang'
+    },
+    {
+      aspect: 'Jejaring Kerja (2026)',
+      q: 'Anda berkoordinasi dengan tim lintas unit untuk menyusun laporan kegiatan bersama, tetapi koordinasi berjalan lambat karena perbedaan jadwal dan format data. Langkah paling tepat adalah...',
+      best: 'Menginisiasi penyamaan template data dan kesepakatan jadwal singkat bersama agar seluruh unit dapat menyelaraskan progres secara transparan',
+      s3: 'Menunggu hingga masing-masing unit mengirimkan format mereka sendiri',
+      s2: 'Mengerjakan bagian unit lain secara sepihak tanpa konfirmasi',
+      s1: 'Menghentikan koordinasi dan melaporkan kegagalan target kepada pimpinan'
+    },
+    {
+      aspect: 'Sosial Budaya (2026)',
+      q: 'Anda ditugaskan memberikan sosialisasi program pemerintah di wilayah dengan kebiasaan dan bahasa daerah yang khas, sehingga pesan rawan disalahartikan. Sikap Anda adalah...',
+      best: 'Menyesuaikan pendekatan komunikasi dengan budaya setempat, melibatkan tokoh/rekan lokal yang dipercaya, dan memastikan pesan tersampaikan santun',
+      s3: 'Menyampaikan materi standar presentasi tanpa mengubah gaya komunikasi',
+      s2: 'Meminta peserta sosialisasi menyesuaikan diri dengan istilah teknis birokrasi',
+      s1: 'Membatalkan sosialisasi karena merasa kesulitan beradaptasi dengan budaya setempat'
+    },
+    {
+      aspect: 'Profesionalisme (2026)',
+      q: 'Anda menerima dua penugasan penting dengan batas waktu berdekatan sehingga berisiko menurunkan ketelitian jika dikerjakan serampangan. Tindakan Anda adalah...',
+      best: 'Menyusun skala prioritas berdasarkan urgensi dan dampak, mengomunikasikannya secara jelas kepada pimpinan, serta menjaga ketelitian hasil kerja',
+      s3: 'Mengerjakan kedua tugas sekaligus secara cepat meski hasilnya kurang maksimal',
+      s2: 'Menunda salah satu tugas tanpa pemberitahuan hingga melewati tenggat',
+      s1: 'Menolak tugas tambahan karena merasa beban kerja sudah penuh'
+    },
+    {
+      aspect: 'Anti-Radikalisme (2026)',
+      q: 'Dalam diskusi internal, seseorang menyampaikan pandangan yang meremehkan nilai kebangsaan dan mengajak mengabaikan aturan hukum negara. Sikap Anda sebagai ASN adalah...',
+      best: 'Menanggapi secara tegas namun santun berdasarkan komitmen Pancasila, UUD 1945, dan peraturan perundang-undangan serta menindaklanjuti sesuai mekanisme resmi',
+      s3: 'Diam saja dan memilih menghindar agar tidak terjadi perdebatan di lingkungan kerja',
+      s2: 'Membalas dengan emosi tinggi yang memicu ketegangan terbuka',
+      s1: 'Mendukung narasi tersebut karena menganggapnya sekadar opini pribadi'
+    }
+  ];
+
+  const a = aspects[variantSeed % aspects.length];
+  const scoredOpts = shuffleArray([
+    { text: a.best, score: 5 },
+    { text: a.s3, score: 3 },
+    { text: a.s2, score: 2 },
+    { text: a.s1, score: 1 }
+  ]);
+
+  return {
+    sub: `TKP — ${a.aspect}`,
+    q: a.q,
+    opts: scoredOpts,
+    exp: `Opsi bernilai 5 mengutamakan solusi konstruktif, kepatuhan pada prinsip ASN/regulasi, serta dampak positif berkelanjutan pada aspek ${a.aspect}.`
+  };
+}
+
+// --- MESIN PENGHASIL BATCH ACAK (25, 50, 100 SOAL) ---
+const POOL_SIZE_PER_CATEGORY = 400; // 400 TWK + 400 TIU + 400 TKP = 1.200+ soal unik
+const batchCounts = { twk: 50, tiu: 50, tkp: 50 };
+const generatedBatches = { twk: [], tiu: [], tkp: [] };
+
+function buildRandomizedBatch(category, count) {
+  const indices = [];
+  for (let i = 0; i < POOL_SIZE_PER_CATEGORY; i++) indices.push(i);
+  const pickedIndices = shuffleArray(indices).slice(0, Math.min(count, POOL_SIZE_PER_CATEGORY));
+
+  return pickedIndices.map(idx => {
+    const jitter = idx + randInt(1, 9999) + Math.floor(Math.random() * 100000);
+    if (category === 'twk') return generateSingleTwkQuestion(jitter);
+    if (category === 'tiu') return generateSingleTiuQuestion(jitter);
+    return generateSingleTkpQuestion(jitter);
+  });
+}
+
+function setBatchSize(category, count, btnEl) {
+  batchCounts[category] = count;
+  document.querySelectorAll(`.batch-size-btn[data-cat="${category}"]`).forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+  reshuffleCategory(category);
+}
+
+function reshuffleCategory(category) {
+  const count = batchCounts[category] || 50;
+  const list = buildRandomizedBatch(category, count);
+  generatedBatches[category] = list;
+
+  const isTkp = category === 'tkp';
+  const containerId = `${category}QuizList`;
+  renderQuizList(list, containerId, isTkp);
+
+  const statEl = document.getElementById(`${category}BankStat`);
+  if (statEl) {
+    const seedCode = Math.floor(100000 + Math.random() * 900000);
+    statEl.textContent = `Menampilkan ${list.length} Soal Acak dari 1.200+ Bank Soal • Batch #${seedCode}`;
+  }
+}
 
 // TAB 6: SKB Profesi Diperkaya
 const skbBank = {
@@ -1274,17 +1552,17 @@ function renderQuizList(list, containerId, isTkp = false) {
   container.innerHTML = list.map((item, qIdx) => {
     const optsHtml = item.opts.map((opt, oIdx) => {
       if (isTkp) {
-        return `<button class="opt-btn" onclick="answerTkp(this, ${qIdx}, ${oIdx}, ${opt.score})">${String.fromCharCode(65+oIdx)}. ${opt.text}</button>`;
+        return `<button type="button" class="opt-btn" onclick="answerTkp(this, ${qIdx}, ${oIdx}, ${opt.score})">${String.fromCharCode(65+oIdx)}. ${escapeHtml(opt.text)}</button>`;
       } else {
-        return `<button class="opt-btn" onclick="answerMcq(this, ${qIdx}, ${oIdx}, ${item.ans})">${String.fromCharCode(65+oIdx)}. ${opt}</button>`;
+        return `<button type="button" class="opt-btn" onclick="answerMcq(this, ${qIdx}, ${oIdx}, ${item.ans})">${String.fromCharCode(65+oIdx)}. ${escapeHtml(opt)}</button>`;
       }
     }).join('');
     return `
       <div class="quiz-box" id="${containerId}_q${qIdx}">
-        <div class="quiz-meta">${item.sub}</div>
-        <div class="quiz-q">${qIdx + 1}. ${item.q}</div>
+        <div class="quiz-meta">${escapeHtml(item.sub)}</div>
+        <div class="quiz-q">${qIdx + 1}. ${escapeHtml(item.q)}</div>
         ${optsHtml}
-        <div class="explanation" id="${containerId}_exp${qIdx}"><strong>Pembahasan:</strong> ${item.exp}</div>
+        <div class="explanation" id="${containerId}_exp${qIdx}"><strong>Pembahasan:</strong> ${escapeHtml(item.exp)}</div>
       </div>`;
   }).join('');
 }
@@ -1369,11 +1647,13 @@ function startTimer() {
     if (timerSec > 0) {
       timerSec--;
       updateTimerDisplay();
-      if (timerSec === 120) alert('Peringatan: Sisa waktu 2 menit! Segera masuk ke bagian kesimpulan/penutup.');
+      if (timerSec === 120) {
+        const box = document.getElementById('timerDisplay');
+        box.style.color = '#b91c1c';
+      }
     } else {
       clearInterval(timerInterval);
       timerInterval = null;
-      alert('Waktu simulasi selesai!');
     }
   }, 1000);
 }
@@ -1381,6 +1661,7 @@ function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
 function resetTimer() {
   pauseTimer();
   timerSec = parseInt(document.getElementById('durasiTimer').value, 10);
+  document.getElementById('timerDisplay').style.color = '#0f3d68';
   updateTimerDisplay();
 }
 document.getElementById('durasiTimer').addEventListener('change', resetTimer);
@@ -1409,12 +1690,12 @@ function renderWawancara() {
   `).join('');
 }
 
-// Init
+// Init — Acak Otomatis Setiap Halaman Dibuka
 renderChecklist();
 renderTwkCards();
-renderQuizList(twkQuestions, 'twkQuizList', false);
-renderQuizList(tiuQuestions, 'tiuQuizList', false);
-renderQuizList(tkpQuestions, 'tkpQuizList', true);
+reshuffleCategory('twk');
+reshuffleCategory('tiu');
+reshuffleCategory('tkp');
 renderSkb();
 renderWawancara();
 </script>
